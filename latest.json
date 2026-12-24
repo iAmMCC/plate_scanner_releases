@@ -1,11 +1,11 @@
 {
-  "version": "1.3.4",
-  "build": 9,
-  "notes": "用行動網路也會自動下載新版。",
+  "version": "1.3.5",
+  "build": 10,
+  "notes": "App 改名為「車牌認人（勸你善良）」。",
   "files": {
     "arm64-v8a": {
-      "size": 60579469,
-      "sha256": "2e8f349c99a1ed6783b049bb9f6edb0266c0411387f17715aa0eedb1cc9f6494"
+      "size": 60579489,
+      "sha256": "f4c8f9135551a70b33d65f20477005f1bc1a751f0f9fe026ddd36d45128ea9bb"
     }
   }
 }

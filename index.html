@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="鏡頭對準車牌，馬上看到是誰的車。車牌認人 Android 安裝檔下載。">
+<meta name="description" content="鏡頭對準車牌，馬上看到是誰的車。車牌認人（勸你善良） Android 安裝檔下載。">
 <meta name="theme-color" content="#14130e">
-<title>車牌認人 · Android 下載</title>
+<title>車牌認人（勸你善良） · Android 下載</title>
 <link rel="icon" href="icon.png">
 <style>
 *{box-sizing:border-box}
@@ -16,7 +16,7 @@ main{max-width:960px;margin:auto;padding:7vh 6%}
 header,.hero{display:flex;align-items:center;justify-content:space-between;gap:36px}
 header{padding-bottom:24px;border-bottom:1px solid #4d4a3c}
 .brand{display:flex;gap:14px;align-items:center;font-size:24px;font-weight:700}
-.brand img{width:50px;height:50px}
+.brand span{white-space:nowrap}.brand small{font-size:.75em;font-weight:500}.brand img{width:50px;height:50px}
 small,p,li,figcaption{color:#c9c4b3}
 .hero{padding:6vh 0}
 .eyebrow{color:#ffd600;font-weight:700}
@@ -43,7 +43,7 @@ details{border-top:1px solid #4d4a3c;padding:16px 0}
 summary{font-weight:700;cursor:pointer}
 ol{padding-left:1.5em}li{margin:12px 0}b{color:#f8f5ea}
 @media(max-width:670px){
-main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32px 0}header{gap:8px}.brand{font-size:21px}
+main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32px 0}header{gap:8px;flex-wrap:wrap}header>small{white-space:nowrap}.brand{font-size:21px}
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
 .gallery a{flex:0 0 min(74%,245px);scroll-snap-align:start}
 }
@@ -53,8 +53,8 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <body>
 <main>
 <header>
-<div class="brand"><img src="icon.png" alt="">車牌認人</div>
-<small>Android 7.0 以上　/　<span id="version">v1.3.4</span></small>
+<div class="brand"><img src="icon.png" alt=""><span>車牌認人<small>（勸你善良）</small></span></div>
+<small>Android 7.0 以上　/　<span id="version">v1.3.5</span></small>
 </header>
 
 <section class="hero">
@@ -63,7 +63,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <h1>對準車牌，<br>就知道是誰的車。</h1>
 <p>鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示姓名和備註。</p>
 <p>不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
-<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.3.4/plate_scanner_arm64-v8a.apk">↓　下載 Android 安裝檔</a>
+<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.3.5/plate_scanner_arm64-v8a.apk">↓　下載 Android 安裝檔</a>
 <small><span id="size">60 MB</span>　·　Wi-Fi 或行動網路都能下載，請用手機 Chrome 開啟</small>
 </div>
 <figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption>用 Android 手機掃碼下載</figcaption></figure>
@@ -120,7 +120,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 
 <details><summary>怎麼更新？</summary>
 <p>App 每次開啟都會檢查新版。有新版就先下載好，下次開啟時安裝；用行動網路也會下載，每次約 60 MB。不想自動下載，可以在 App 裡關閉「自動更新」。</p>
-<p>第一次更新，手機會請你允許「車牌認人」安裝應用程式。更新不會清掉名單，但<b>移除 App 會刪掉所有資料</b>。</p>
+<p>第一次更新，手機會請你允許「車牌認人（勸你善良）」安裝應用程式。更新不會清掉名單，但<b>移除 App 會刪掉所有資料</b>。</p>
 </details>
 
 <details><summary>隱私</summary>
