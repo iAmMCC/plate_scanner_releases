@@ -1,1 +1,7 @@
-# plate_scanner_releases
+# 車牌辨識 App 安裝檔
+
+Android 7.0 以上（64 位元）：[下載 1.3.0 版](v1.3.0/plate_scanner_arm64-v8a.apk?raw=true)
+
+下載後開啟檔案即可安裝。之後 App 會自動檢查這裡的新版。
+
+安裝檔不含任何車友資料；資料只存在自己的手機上。
