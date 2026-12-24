@@ -1,11 +1,11 @@
 {
-  "version": "1.5.0",
-  "build": 12,
-  "notes": "移動中的車牌更好認、反應更快；黃框改成細線",
+  "version": "1.6.0",
+  "build": 13,
+  "notes": "辨識更頻繁、反應更快",
   "files": {
     "arm64-v8a": {
-      "size": 60705841,
-      "sha256": "cf19ac86e9435d4df1bfd4c95e6e06601950aa302c898b23562d2efd015ef7c7"
+      "size": 60706209,
+      "sha256": "d65caea2118518dc12de9124a984dd0ae2ab880d166c1a361082d5ed7897988d"
     }
   }
 }
