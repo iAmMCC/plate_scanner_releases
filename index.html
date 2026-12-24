@@ -63,7 +63,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <h1>對準車牌，<br>就知道是誰的車。</h1>
 <p>鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示姓名和備註。</p>
 <p>不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
-<a class="get" id="get" href="v1.3.1/plate_scanner_arm64-v8a.apk" download="車牌認人.apk">↓　下載 Android 安裝檔</a>
+<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.3.1/plate_scanner_arm64-v8a.apk">↓　下載 Android 安裝檔</a>
 <small><span id="size">60 MB</span>　·　建議連上 Wi-Fi，用手機 Chrome 開啟</small>
 </div>
 <figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption>用 Android 手機掃碼下載</figcaption></figure>
@@ -94,7 +94,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 
 <details open><summary>第一次安裝</summary>
 <ol>
-<li><b>下載並開啟。</b>下載完成後點開「車牌認人.apk」。</li>
+<li><b>下載並開啟。</b>下載完成後，點開「plate_scanner_arm64-v8a.apk」。</li>
 <li><b>允許安裝。</b>手機若詢問是否允許瀏覽器安裝應用程式，請選允許，再返回繼續。</li>
 <li><b>允許使用相機。</b>第一次開啟時，請同意相機權限，才能辨識車牌。</li>
 </ol>
@@ -129,12 +129,13 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 </details>
 </main>
 <script>
-// 以 latest.json 為準，發佈新版時不必修改這個網頁。
-fetch('latest.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
+// 安裝檔放在 GitHub；以那裡的 latest.json 為準，發佈新版時不必修改這個網頁。
+const releases = 'https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main'
+fetch(releases + '/latest.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
   const file = m.files['arm64-v8a']
   document.querySelector('#version').textContent = 'v' + m.version
   document.querySelector('#size').textContent = Math.round(file.size / 1e6) + ' MB'
-  document.querySelector('#get').href = `v${encodeURIComponent(m.version)}/plate_scanner_arm64-v8a.apk`
+  document.querySelector('#get').href = `${releases}/v${encodeURIComponent(m.version)}/plate_scanner_arm64-v8a.apk`
 }).catch(() => {})
 </script>
 </body>
