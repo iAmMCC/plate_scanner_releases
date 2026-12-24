@@ -1,11 +1,11 @@
 {
-  "version": "1.3.2",
-  "build": 7,
-  "notes": "換上新的 App 圖示。",
+  "version": "1.3.3",
+  "build": 8,
+  "notes": "對話泡泡更透明，文字更清楚。",
   "files": {
     "arm64-v8a": {
       "size": 60579469,
-      "sha256": "8cf2170f86d889fef8bf93d6b4fabd84b707ee2c2f31b509f56119a6df514656"
+      "sha256": "449351cff64db95867553f83475a190d022859a3a2473f365558a3dcd4dda564"
     }
   }
 }
