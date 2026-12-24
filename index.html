@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="鏡頭對準車牌，馬上看到是誰的車。車牌認人 Android 安裝檔下載。">
+<meta name="theme-color" content="#14130e">
+<title>車牌認人 · Android 下載</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+html{background:#121310}
+body{background:radial-gradient(ellipse at top right,#3a3115,transparent 55%) no-repeat,#121310;color:#f8f5ea;margin:0;font:16px/1.65 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:960px;margin:auto;padding:7vh 6%}
+header,.hero{display:flex;align-items:center;justify-content:space-between;gap:36px}
+header{padding-bottom:24px;border-bottom:1px solid #4d4a3c}
+.brand{display:flex;gap:14px;align-items:center;font-size:24px;font-weight:700}
+.brand img{width:50px;height:50px}
+small,p,li,figcaption{color:#c9c4b3}
+.hero{padding:6vh 0}
+.eyebrow{color:#ffd600;font-weight:700}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.23;letter-spacing:-.04em;margin:16px 0}
+h2{margin:0;font-size:28px}
+.get{display:block;background:#ffd600;color:#241a00;padding:15px 24px;border-radius:15px;font-weight:700;font-size:18px;margin:24px 0 10px;text-decoration:none;text-align:center}
+.get:hover{background:#ffe04a}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+figure{margin:0;text-align:center;padding:24px;border:1px solid #57523d;border-radius:28px;background:#ffffff08;flex:none}
+figure img{display:block;width:210px;height:210px;border-radius:15px;margin-bottom:10px}
+.block{border-top:1px solid #4d4a3c;padding:32px 0 36px}
+.block>p{margin:4px 0 22px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gallery a{display:block;text-decoration:none;font-weight:700;color:inherit}
+.gallery img{display:block;width:100%;height:auto;border:4px solid #5c5745;border-radius:24px;margin-bottom:12px;background:#17140c}
+.gallery a:hover img{border-color:#ffd600}
+.gallery span{font-size:13px;color:#ffd600;margin-right:8px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:8em 1fr;align-items:start;gap:14px;padding:12px 0}
+dt{font-weight:700;border-radius:9px;text-align:center;padding:5px 0;background:#49493f}
+dt.name{background:#ffcb2e;color:#241a00}dt.maybe{background:#8a5a00}dt.none{background:#6d4c1f}dt.box{background:none;box-shadow:inset 0 0 0 2px #ffd600}
+dd{margin:0}dd small{display:block;font-size:14px}
+details{border-top:1px solid #4d4a3c;padding:16px 0}
+summary{font-weight:700;cursor:pointer}
+ol{padding-left:1.5em}li{margin:12px 0}b{color:#f8f5ea}
+@media(max-width:670px){
+main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32px 0}header{gap:8px}.brand{font-size:21px}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gallery a{flex:0 0 min(74%,245px);scroll-snap-align:start}
+}
+@media(max-width:400px){dl div{grid-template-columns:6.5em 1fr;gap:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img src="icon.png" alt="">車牌認人</div>
+<small>Android 7.0 以上　/　<span id="version">v1.3.1</span></small>
+</header>
+
+<section class="hero">
+<div>
+<div class="eyebrow">離線也能用</div>
+<h1>對準車牌，<br>就知道是誰的車。</h1>
+<p>鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示姓名和備註。</p>
+<p>不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
+<a class="get" id="get" href="v1.3.1/plate_scanner_arm64-v8a.apk" download="車牌認人.apk">↓　下載 Android 安裝檔</a>
+<small><span id="size">60 MB</span>　·　建議連上 Wi-Fi，用手機 Chrome 開啟</small>
+</div>
+<figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption>用 Android 手機掃碼下載</figcaption></figure>
+</section>
+
+<section class="block">
+<h2>看看車牌認人怎麼用</h2>
+<p>以下為示意畫面，車牌和姓名都是虛構的。點圖可放大。</p>
+<div class="gallery">
+<a href="step-scan.webp"><img loading="lazy" width="720" height="1584" src="step-scan.webp" alt="掃描畫面，黃框框住車牌 ABC-1234，上方泡泡顯示王小明"><span>01</span>對準車牌，看到姓名</a>
+<a href="step-new.webp"><img loading="lazy" width="720" height="1584" src="step-new.webp" alt="傾斜的車牌 XYZ-5678 顯示未登錄，右下角有加號鈕"><span>02</span>新車牌，按「+」記下</a>
+<a href="step-form.webp"><img loading="lazy" width="720" height="1584" src="step-form.webp" alt="編輯頁，可以填寫車牌、姓名和備註"><span>03</span>填上姓名與備註</a>
+<a href="step-list.webp"><img loading="lazy" width="720" height="1584" src="step-list.webp" alt="車牌資料庫，列出五筆資料，可以搜尋和新增"><span>04</span>名單隨時搜尋</a>
+</div>
+</section>
+
+<section class="block">
+<h2>泡泡上的字是什麼意思？</h2>
+<p>黃框會跟著車牌移動，泡泡告訴你查到了什麼。</p>
+<dl>
+<div><dt class="name">姓名</dt><dd>名單裡有這面車牌<small>第二行是車牌和備註。</small></dd></div>
+<div><dt class="maybe">可能是 ○○</dt><dd>名單只記了尾號，而且尾號相同<small>不同的車可能尾號一樣。點一下確認後，可以補成完整車牌。</small></dd></div>
+<div><dt class="none">未登錄</dt><dd>名單裡沒有這面車牌<small>按「+」或點泡泡就能新增。</small></dd></div>
+<div><dt>未填姓名</dt><dd>已經記下車牌，但還沒寫姓名<small>點泡泡補上。</small></dd></div>
+<div><dt class="box">只有黃框</dt><dd>找到車牌，還在讀號碼<small>靠近一點、拿穩，或用下方滑桿放大。</small></dd></div>
+</dl>
+</section>
+
+<details open><summary>第一次安裝</summary>
+<ol>
+<li><b>下載並開啟。</b>下載完成後點開「車牌認人.apk」。</li>
+<li><b>允許安裝。</b>手機若詢問是否允許瀏覽器安裝應用程式，請選允許，再返回繼續。</li>
+<li><b>允許使用相機。</b>第一次開啟時，請同意相機權限，才能辨識車牌。</li>
+</ol>
+<p>剛安裝時名單是空的，請自己新增。</p>
+</details>
+
+<details open><summary>如何使用</summary>
+<ol>
+<li><b>對準車牌。</b>斜一點、側一點也可以，太遠請用滑桿或雙指放大。</li>
+<li><b>記下新車牌。</b>右下角的「+」會寫出目前讀到的號碼，按下去就存進名單。</li>
+<li><b>修改資料。</b>點黃框或泡泡，就能編輯姓名和備註。</li>
+<li><b>管理名單。</b>點右上角的清單圖示，可以搜尋、新增、修改和刪除。</li>
+<li><b>晚上使用。</b>點右上角的閃電圖示，打開手電筒。</li>
+</ol>
+</details>
+
+<details><summary>遇到問題</summary>
+<p><b>手機說無法安裝？</b>這個版本適用 64 位元的 Android 手機，近年的手機大多可以。</p>
+<p><b>一直讀不到？</b>看畫面底部的小字。顯示「沒有找到車牌」時，請靠近或放大，並避開強烈反光。</p>
+<p><b>號碼讀錯？</b>字跡模糊、被遮住或移動太快都可能讀錯。存檔前請核對一次。</p>
+<p><b>有 iPhone 版嗎？</b>目前只有 Android 版。</p>
+</details>
+
+<details><summary>怎麼更新？</summary>
+<p>App 每次開啟都會檢查新版。連著 Wi-Fi 時會先下載好，下次開啟就安裝；用行動網路時，會先問你要不要更新。</p>
+<p>第一次更新，手機會請你允許「車牌認人」安裝應用程式。更新不會清掉名單，但<b>移除 App 會刪掉所有資料</b>。</p>
+</details>
+
+<details><summary>隱私</summary>
+<p>辨識在手機上完成，不會儲存或上傳影像，也不會傳送名單或使用統計。App 只有在檢查和下載更新時會連到 GitHub。手機的系統備份可能包含名單，是否備份由你的手機設定決定。</p>
+<p>車牌和姓名屬於個人資料，請在取得同意或合法的用途下使用。</p>
+</details>
+</main>
+<script>
+// 以 latest.json 為準，發佈新版時不必修改這個網頁。
+fetch('latest.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
+  const file = m.files['arm64-v8a']
+  document.querySelector('#version').textContent = 'v' + m.version
+  document.querySelector('#size').textContent = Math.round(file.size / 1e6) + ' MB'
+  document.querySelector('#get').href = `v${encodeURIComponent(m.version)}/plate_scanner_arm64-v8a.apk`
+}).catch(() => {})
+</script>
+</body>
+</html>
