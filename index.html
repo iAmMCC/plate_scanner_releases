@@ -25,6 +25,9 @@ small,p,li,figcaption{color:#c9c4b3}
 h1{font-size:clamp(36px,5vw,56px);line-height:1.23;letter-spacing:-.04em;margin:16px 0}
 h2{margin:0;font-size:28px}
 .get{display:block;background:#ffd600;color:#241a00;padding:15px 24px;border-radius:15px;font-weight:700;font-size:18px;margin:24px 0 10px;text-decoration:none;text-align:center}
+.chrome{margin:14px 0 8px;font-size:20px;font-weight:700;line-height:1.45;color:#f8f5ea}
+#copy{display:block;margin:0 0 14px;padding:9px 22px;border:1px solid #ffd600;border-radius:99px;background:none;color:#ffd600;font:inherit;font-weight:700;cursor:pointer}
+#copy:hover{background:#ffd6001f}
 #counts{display:block;margin-top:4px}
 .get:hover{background:#ffe04a}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -80,7 +83,9 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <p data-en="A yellow frame follows every Taiwan plate the camera sees.&lt;br&gt;If it’s on your list, the nickname and note appear right above it.">鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示暱稱和備註。</p>
 <p data-en="No photos to take, no account needed.&lt;br&gt;Images and your list stay on your phone.">不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
 <a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.3.7/plate_scanner_arm64-v8a.apk" data-en="↓　Download for Android">↓　下載 Android 安裝檔</a>
-<small><span id="size">60 MB</span>　·　<span data-en="Works on Wi-Fi or mobile data. Open this page in Chrome on your phone.">Wi-Fi 或行動網路都能下載，請用手機 Chrome 開啟</span></small>
+<p class="chrome" data-en="In-app browsers block downloads.&lt;br&gt;Copy the link and open it in Chrome on your phone.">內嵌瀏覽器會擋下載，<br>請將網址複製到手機 Chrome 開啟</p>
+<button id="copy" type="button" data-en="Copy link">複製網址</button>
+<small><span id="size">60 MB</span>　·　<span data-en="Works on Wi-Fi or mobile data">Wi-Fi 或行動網路都能下載</span></small>
 <small id="counts"></small>
 </div>
 <figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption data-en="Scan with an Android phone">用 Android 手機掃碼下載</figcaption></figure>
@@ -205,6 +210,26 @@ document.querySelector('#lang').addEventListener('click', () => {
   if (busy) return // 下載中，按鈕上正在顯示進度
   show(!english)
   try { localStorage.setItem('lang', say('zh', 'en')) } catch {}
+})
+
+// 有些內嵌瀏覽器不給用剪貼簿，改用舊的方法；都不行就顯示網址讓人自己複製。
+const copy = document.querySelector('#copy')
+copy.addEventListener('click', async () => {
+  const address = 'https://www.yolocmc.com/platewho'
+  let done = false
+  try { await navigator.clipboard.writeText(address); done = true } catch {
+    const box = document.createElement('textarea')
+    box.value = address
+    box.readOnly = true
+    box.style.cssText = 'position:fixed;top:0;opacity:0'
+    document.body.append(box)
+    box.select()
+    try { done = document.execCommand('copy') } catch {}
+    box.remove()
+  }
+  copy.textContent = done ? say('✓　已複製，請貼到 Chrome', '✓　Copied. Paste it in Chrome') : address
+  copy.style.userSelect = 'text'
+  if (done) setTimeout(() => { copy.textContent = say('複製網址', copy.dataset.en) }, 4000)
 })
 
 // 安裝檔切片放在 Cloudflare，下載後合併並核對。不能用時，按鈕保留原本的 GitHub 連結。
