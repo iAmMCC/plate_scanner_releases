@@ -1,4 +1,4 @@
-# 車牌認人（勸你善良）
+# 牌上有名
 
 下載與使用說明：https://whose-plate.yolocmc.com/
 
