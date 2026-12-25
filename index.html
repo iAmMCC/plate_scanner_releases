@@ -25,6 +25,7 @@ small,p,li,figcaption{color:#c9c4b3}
 h1{font-size:clamp(36px,5vw,56px);line-height:1.23;letter-spacing:-.04em;margin:16px 0}
 h2{margin:0;font-size:28px}
 .get{display:block;background:#ffd600;color:#241a00;padding:15px 24px;border-radius:15px;font-weight:700;font-size:18px;margin:24px 0 10px;text-decoration:none;text-align:center}
+#counts{display:block;margin-top:4px}
 .get:hover{background:#ffe04a}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 figure{margin:0;text-align:center;padding:24px;border:1px solid #57523d;border-radius:28px;background:#ffffff08;flex:none}
@@ -80,6 +81,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <p data-en="No photos to take, no account needed.&lt;br&gt;Images and your list stay on your phone.">不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
 <a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.3.7/plate_scanner_arm64-v8a.apk" data-en="↓　Download for Android">↓　下載 Android 安裝檔</a>
 <small><span id="size">60 MB</span>　·　<span data-en="Works on Wi-Fi or mobile data. Open this page in Chrome on your phone.">Wi-Fi 或行動網路都能下載，請用手機 Chrome 開啟</span></small>
+<small id="counts"></small>
 </div>
 <figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption data-en="Scan with an Android phone">用 Android 手機掃碼下載</figcaption></figure>
 </section>
@@ -163,8 +165,24 @@ const zhTitle = document.title
 const swaps = [...document.querySelectorAll('[data-en]')].map(e => [e, e.innerHTML])
 let english = false
 const say = (zh, en) => english ? en : zh
+// 瀏覽與下載次數；讀不到就不顯示。
+let counts = null
+function showCounts() {
+  if (!counts) return
+  const [views, downloads] = [counts.views, counts.downloads].map(n => n.toLocaleString('en-US'))
+  document.querySelector('#counts').textContent = say(`瀏覽 ${views} 次　·　下載 ${downloads} 次`, `Views: ${views}　·　Downloads: ${downloads}`)
+}
+const count = (query = '', options) => fetch('counts' + query, options)
+  .then(r => r.ok ? r.json() : null)
+  .then(r => { if (r) { counts = r; showCounts() } })
+  .catch(() => {})
+// 重新整理不重複計算；關掉再開才算另一次瀏覽。
+let visited = false
+try { visited = sessionStorage.getItem('visited'); sessionStorage.setItem('visited', '1') } catch {}
+count('', {method: visited ? 'GET' : 'POST'})
 function show(toEnglish) {
   english = toEnglish
+  showCounts()
   document.documentElement.lang = say('zh-Hant', 'en')
   document.title = say(zhTitle, 'PlateWho · Download for Android')
   for (const [e, zh] of swaps) e.innerHTML = say(zh, e.dataset.en)
@@ -238,6 +256,7 @@ get.addEventListener('click', async event => {
     link.href = URL.createObjectURL(apk)
     link.download = say('牌上有名.apk', 'PlateWho.apk')
     link.click()
+    count('?apk=' + m.sha256, {method: 'POST', keepalive: true})
     setTimeout(() => URL.revokeObjectURL(link.href), 60000)
     get.textContent = say('✓　已下載，請打開安裝檔', '✓　Downloaded. Open the file to install.')
     setTimeout(() => { get.textContent = label(); busy = false }, 5000)
