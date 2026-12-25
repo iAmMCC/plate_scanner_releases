@@ -39,12 +39,22 @@ dl div{display:grid;grid-template-columns:8em 1fr;align-items:start;gap:14px;pad
 dt{font-weight:700;border-radius:9px;text-align:center;padding:5px 0;background:#49493f}
 dt.box{background:none;box-shadow:inset 0 0 0 2px #ffd600}
 dd{margin:0}dd small{display:block;font-size:14px}
+.demo{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-bottom:44px}
+.demo canvas{display:block;width:100%;aspect-ratio:360/760;border:6px solid #5c5745;border-radius:38px;background:#17140c;cursor:pointer}
+.demo ol{list-style:none;margin:0 0 20px;padding:0}
+.demo li{margin:0}
+.demo li button{display:block;width:100%;text-align:left;font:inherit;color:#c9c4b3;background:none;border:0;border-radius:15px;padding:14px 18px;cursor:pointer}
+.demo li b{display:block;font-size:20px;line-height:1.4}
+.demo li [aria-current]{background:#ffd600;color:#3d3200}
+.demo li [aria-current] b{color:#241a00}
+#play{font:inherit;color:#ffd600;background:none;border:1px solid #ffd600;border-radius:99px;padding:6px 20px;margin-left:18px;cursor:pointer}
 #lang{font:inherit;color:#ffd600;background:none;border:1px solid #ffd600;border-radius:99px;padding:3px 14px;margin-right:14px;cursor:pointer}
 .gallery i{font-style:normal}
 details{border-top:1px solid #4d4a3c;padding:16px 0}
 summary{font-weight:700;cursor:pointer}
 ol{padding-left:1.5em}li{margin:12px 0}b{color:#f8f5ea}
 @media(max-width:670px){
+.demo{grid-template-columns:1fr;gap:18px}.demo canvas{width:min(74%,270px);margin:auto}.demo li button{padding:9px 14px}.demo li b{font-size:17px}.demo li span{font-size:15px}#play{margin-left:14px}
 main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32px 0}header{gap:8px;flex-wrap:wrap}header>small{white-space:nowrap}.brand{font-size:21px}
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
 .gallery a{flex:0 0 min(74%,245px);scroll-snap-align:start}
@@ -74,6 +84,15 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <section class="block">
 <h2 data-en="See how it works">看看牌上有名怎麼用</h2>
 <p data-en="Sample screens. Plates and nicknames are made up. Tap a picture to enlarge.">以下為示意畫面，車牌和暱稱都是虛構的。點圖可放大。</p>
+<div class="demo">
+<canvas id="demo" width="720" height="1520" role="img" aria-label="App 使用示意動畫，內容見旁邊四個步驟"></canvas>
+<div><ol>
+<li><button type="button"><b data-en="Aim at a plate, know who it is">對準車牌，就知道是誰</b><span data-en="The frame follows the car. The bubble shows the nickname and note.">黃框跟著車走，泡泡顯示暱稱和備註。</span></button></li>
+<li><button type="button"><b data-en="Get alerts for cars on your list">名單上的車，可以提醒你</b><span data-en="Choose sound, vibration or a notification. All off by default.">聲音、震動、通知列，自己選，預設關閉。</span></button></li>
+<li><button type="button"><b data-en="New car? Tap the bubble to save it">沒看過的車，點泡泡記下</b><span data-en="The number is filled in. Add a nickname and save.">號碼自動帶入，填好暱稱就能儲存。</span></button></li>
+<li><button type="button"><b data-en="Next time, you’ll know the name">下次遇到，就叫得出名字</b><span data-en="Your list stays on your phone.">名單只留在你的手機裡。</span></button></li>
+</ol><button id="play" type="button"></button></div>
+</div>
 <div class="gallery">
 <a href="step-scan.webp"><img loading="lazy" width="720" height="1584" src="step-scan.webp" data-alt="Scanning screen: a yellow frame around plate ABC-1234 with a bubble that says Emma" alt="掃描畫面，黃框框住車牌 ABC-1234，上方泡泡顯示王小明"><span>01</span><i data-en="Aim at a plate, see the nickname">對準車牌，看到暱稱</i></a>
 <a href="step-new.webp"><img loading="lazy" width="720" height="1584" src="step-new.webp" data-alt="A tilted plate XYZ-5678 showing only its number" alt="傾斜的車牌 XYZ-5678 只顯示車牌號碼"><span>02</span><i data-en="New plate? Tap the bubble to save it">新車牌，點泡泡記下</i></a>
@@ -225,6 +244,397 @@ get.addEventListener('click', async event => {
     location.href = get.href
   }
 })
+</script>
+<script>
+// 使用情境動畫：draw(t) 依時間畫出整個手機畫面（360×760），english 決定語言。
+{
+const canvas = document.querySelector('#demo'), g = canvas.getContext('2d')
+const FONT = 'system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'
+const YELLOW = '#ffd600', SURFACE = '#17140c', INK = '#ece6d6', GOLD = '#dcc56e'
+const STEPS = [0, 4.6, 8.6, 15], END = 19.5 // 每一步開始的秒數
+const HORIZON = 372, TOP = 66, BOTTOM = 672 // 鏡頭畫面的範圍
+const ICONS = Object.fromEntries(Object.entries({
+  log: 'M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z',
+  bell: 'M7.58 4.08 6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2a8.445 8.445 0 0 1 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43a8.495 8.495 0 0 1 3.54 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z',
+  flash: 'M3.27 3 2 4.27l5 5V13h3v9l3.58-6.14L17.73 20 19 18.73 3.27 3zM17 10h-4l4-8H7v2.18l8.46 8.46L17 10z',
+  list: 'M19 5v14H5V5h14m1.1-2H3.9c-.5 0-.9.4-.9.9v16.2c0 .4.4.9.9.9h16.2c.4 0 .9-.5.9-.9V3.9c0-.5-.5-.9-.9-.9zM11 7h6v2h-6V7zm0 4h6v2h-6v-2zm0 4h6v2h-6zM7 7h2v2H7zm0 4h2v2H7zm0 4h2v2H7z',
+  globe: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z',
+  zoom: 'M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z',
+}).map(([name, d]) => [name, new Path2D(d)]))
+
+const clamp = x => Math.min(1, Math.max(0, x))
+const ease = x => (x = clamp(x), x * x * (3 - 2 * x))
+const mix = (a, b, k) => a + (b - a) * k
+const during = (t, a, b, fade = 0.3) => ease((t - a) / fade) * ease((b - t) / fade)
+
+function text(s, x, y, size, color, {weight = 400, align = 'left', width} = {}) {
+  g.font = `${weight} ${size}px ${FONT}`
+  g.fillStyle = color
+  g.textAlign = align
+  g.fillText(s, x, y, width)
+}
+function shape(color, points) {
+  g.fillStyle = color
+  g.beginPath()
+  for (const [x, y] of points) g.lineTo(x, y)
+  g.fill()
+}
+function round(x, y, w, h, r, color, line) {
+  g.beginPath()
+  g.roundRect(x, y, w, h, r)
+  if (color) { g.fillStyle = color; g.fill() }
+  if (line) { g.strokeStyle = line; g.stroke() }
+}
+function icon(name, x, y, color) {
+  g.save()
+  g.translate(x - 12, y - 12)
+  g.fillStyle = color
+  g.fill(ICONS[name])
+  g.restore()
+}
+function shade(top, bottom, ...colors) {
+  const f = g.createLinearGradient(0, top, 0, bottom)
+  colors.forEach((c, i) => f.addColorStop(i / (colors.length - 1), c))
+  return f
+}
+
+// 街景：越靠近地平線越小，隨 [moved] 往後退。
+function street(moved) {
+  g.fillStyle = shade(TOP, HORIZON, '#2c3f55', '#6b7680')
+  g.fillRect(0, TOP, 360, HORIZON - TOP)
+  g.fillStyle = shade(HORIZON, BOTTOM, '#55575a', '#3d3e41') // 人行道
+  g.fillRect(0, HORIZON, 360, BOTTOM - HORIZON)
+  const N = 7, colors = ['#4b443e', '#57504a', '#403f46', '#5b534b', '#47464c', '#514a45', '#3f3d42']
+  for (let i = N; i >= 0; i--) {
+    const depth = i + 1 - moved % 1, near = 1 / depth, far = 1 / (depth + 0.86)
+    const id = i + Math.floor(moved)
+    for (const side of [-1, 1]) {
+      const n = id * 2 + (side > 0 ? 1 : 0), high = 330 + (n * 137 % 5) * 70
+      const x = k => 180 + side * 210 * k, y = (up, k) => HORIZON - up * k
+      const base = -70
+      shape(colors[n % 7], [[x(near), y(base, near)], [x(near), y(high, near)], [x(far), y(high, far)], [x(far), y(base, far)]])
+      // 面向鏡頭的那一面
+      shape('#2f2e33', [[x(near), y(base, near)], [x(near), y(high, near)], [x(near) + side * 400 * near, y(high, near)], [x(near) + side * 400 * near, y(base, near)]])
+      for (let row = 0; row < 5; row++) {
+        for (let c = 0; c < 2; c++) {
+          const a = 1 / (depth + 0.18 + c * 0.36), b = 1 / (depth + 0.36 + c * 0.36), up = 60 + row * 62
+          if (up + 34 > high) continue
+          shape((n * 7 + row * 3 + c * 5) % 4 ? '#ffffff14' : '#f3c66fcc',
+            [[x(a), y(up, a)], [x(a), y(up + 32, a)], [x(b), y(up + 32, b)], [x(b), y(up, b)]])
+        }
+      }
+    }
+  }
+  g.fillStyle = shade(HORIZON, BOTTOM, '#4a4d51', '#2b2c2f')
+  shape(g.fillStyle, [[0, HORIZON + 70], [0, BOTTOM], [360, BOTTOM], [360, HORIZON + 70], [186, HORIZON], [174, HORIZON]])
+  // 左右兩條車道線
+  for (let i = 9; i >= 0; i--) {
+    const d = (i + 1 - moved * 2 % 1) * 0.5, a = 1 / (d + 0.05), b = 1 / (d + 0.3)
+    const y = k => HORIZON + 95 * k
+    for (const m of [-1, 1]) {
+      const x = (lane, k) => 180 + m * lane * k
+      shape('#c9c4b2', [[x(54, a), y(a)], [x(60, a), y(a)], [x(60, b), y(b)], [x(54, b), y(b)]])
+    }
+  }
+}
+
+const SILVER = {plate: 'ABC-1234', body: ['#dfe4e9', '#aeb6be', '#8b929a'], zh: ['王小明', '銀色休旅車'], en: ['Emma', 'Silver SUV']}
+const RED = {plate: 'XYZ-5678', body: ['#d9574c', '#a92d28', '#751b1b'], zh: ['周建國', '紅色轎車'], en: ['Noah', 'Red sedan']}
+
+function plateFace(x, y, w, h, plate) {
+  round(x, y, w, h, h * 0.12, '#fbfbf6')
+  g.fillStyle = '#9b9b95'
+  for (const k of [0.23, 0.77]) { g.beginPath(); g.arc(x + w * k, y + h * 0.13, h * 0.045, 0, 7); g.fill() }
+  g.font = `800 ${h * 0.6}px "Arial Narrow",Arial,sans-serif`
+  g.textAlign = 'center'
+  g.fillStyle = '#15171c'
+  g.fillText(plate, x + w / 2, y + h * 0.76, w * 0.88)
+}
+
+// 車尾；座標以車牌中心為原點，回傳車牌在畫面上的位置。
+function car(c, {x, size, tilt = 0, bob = 0}) {
+  const cx = 180 + x, cy = HORIZON + 38 * size + bob
+  g.save()
+  g.translate(cx, cy)
+  g.rotate(tilt)
+  g.scale(size, size)
+  g.fillStyle = '#0008'
+  g.beginPath(); g.ellipse(0, 98, 150, 16, 0, 0, 7); g.fill()
+  round(-129, 60, 46, 42, 9, '#101012')
+  round(83, 60, 46, 42, 9, '#101012')
+  g.fillStyle = shade(-180, 90, ...c.body)
+  g.beginPath()
+  g.moveTo(-110, -94)
+  g.lineTo(-88, -160)
+  g.quadraticCurveTo(-82, -176, -56, -178)
+  g.quadraticCurveTo(0, -183, 56, -178)
+  g.quadraticCurveTo(82, -176, 88, -160)
+  g.lineTo(110, -94)
+  g.quadraticCurveTo(134, -82, 135, -56)
+  g.lineTo(138, 60)
+  g.quadraticCurveTo(0, 76, -138, 60)
+  g.lineTo(-135, -56)
+  g.quadraticCurveTo(-134, -82, -110, -94)
+  g.fill()
+  g.fillStyle = shade(-160, -96, '#3b4c59', '#10171d')
+  g.beginPath(); g.moveTo(-71, -156); g.quadraticCurveTo(0, -163, 71, -156); g.lineTo(90, -98); g.quadraticCurveTo(0, -91, -90, -98); g.fill()
+  shape('#ffffff1c', [[-58, -154], [-24, -157], [-50, -97], [-80, -98]])
+  g.fillStyle = shade(-70, -30, '#ff5747', '#96111a')
+  for (const m of [-1, 1]) {
+    g.beginPath(); g.moveTo(m * 133, -68); g.lineTo(m * 68, -62); g.quadraticCurveTo(m * 62, -44, m * 70, -28); g.lineTo(m * 134, -34); g.fill()
+  }
+  shape('#0003', [[-67, -32], [67, -32], [59, 31], [-59, 31]])
+  g.fillStyle = '#1b1f24'
+  g.beginPath(); g.moveTo(-138, 32); g.quadraticCurveTo(0, 48, 138, 32); g.lineTo(136, 60); g.quadraticCurveTo(132, 76, 116, 76); g.lineTo(-116, 76); g.quadraticCurveTo(-132, 76, -136, 60); g.fill()
+  round(-115, 48, 29, 8, 2, '#d92b24')
+  round(86, 48, 29, 8, 2, '#d92b24')
+  plateFace(-49, -22, 98, 44, c.plate)
+  g.restore()
+  return {x: cx, y: cy, w: 98 * size, h: 44 * size}
+}
+
+function frame(p, shown) {
+  if (shown <= 0) return
+  g.save()
+  g.globalAlpha = shown
+  g.lineWidth = 3.4
+  round(p.x - p.w / 2 - 1, p.y - p.h / 2 - 1, p.w + 2, p.h + 2, 5, null, '#0006')
+  g.lineWidth = 1.8
+  round(p.x - p.w / 2 - 1, p.y - p.h / 2 - 1, p.w + 2, p.h + 2, 5, null, YELLOW)
+  g.restore()
+}
+
+// 泡泡：與 App 相同的漫畫式外框。lines 為 [文字, 大小, 顏色, 粗細]。
+function bubble(p, lines, shown) {
+  if (shown <= 0) return null
+  let w = 66, h = 18
+  for (const [s, size, , weight] of lines) {
+    g.font = `${weight} ${size}px ${FONT}`
+    w = Math.max(w, g.measureText(s).width)
+    h += size * 1.25
+  }
+  w += 30
+  const left = Math.min(351 - w, Math.max(9, p.x - w / 2)), top = p.y - p.h / 2 - 19 - h
+  const right = left + w, bottom = top + h, midX = left + w / 2, midY = top + h / 2
+  const x = Math.min(right - 36, Math.max(left + 24, p.x)), q = new Path2D()
+  q.moveTo(left + 10, top + 2)
+  q.quadraticCurveTo(midX, top - 5, right - 9, top + 1)
+  q.quadraticCurveTo(right + 2, top + 2, right, top + 12)
+  q.quadraticCurveTo(right + 5, midY, right - 1, bottom - 11)
+  q.quadraticCurveTo(right - 2, bottom, right - 12, bottom)
+  q.lineTo(x + 16, bottom + 1)
+  q.quadraticCurveTo(x + 12, bottom + 9, p.x, bottom + 15)
+  q.quadraticCurveTo(x + 1, bottom + 8, x - 4, bottom + 1)
+  q.lineTo(left + 10, bottom - 1)
+  q.quadraticCurveTo(left - 1, bottom - 2, left + 1, bottom - 13)
+  q.quadraticCurveTo(left - 5, midY, left, top + 12)
+  q.quadraticCurveTo(left + 1, top + 2, left + 10, top + 2)
+  q.closePath()
+  g.save()
+  g.globalAlpha = clamp(shown * 2)
+  const pop = shown + Math.sin(shown * Math.PI) * 0.12 // 從車牌彈出來
+  g.translate(p.x, bottom + 15); g.scale(pop, pop); g.translate(-p.x, -bottom - 15)
+  g.save()
+  const outside = new Path2D()
+  outside.rect(-500, -500, 1500, 2000)
+  outside.addPath(q)
+  g.clip(outside, 'evenodd')
+  g.translate(6, 6)
+  g.fillStyle = '#000c'
+  g.fill(q)
+  g.restore()
+  g.fillStyle = '#0000008c'
+  g.fill(q)
+  g.lineJoin = 'round'
+  g.lineWidth = 5.5; g.strokeStyle = '#000'; g.stroke(q)
+  g.lineWidth = 2.4; g.strokeStyle = '#fff'; g.stroke(q)
+  let y = top + 9
+  for (const [s, size, color, weight] of lines) {
+    text(s, midX, y + size, size, color, {weight, align: 'center'})
+    y += size * 1.25
+  }
+  g.restore()
+  return {x: midX, y: midY}
+}
+const known = c => {
+  const [name, note] = say(c.zh, c.en)
+  return [[c.plate, 14, '#d5d3d6', 800], [name, 24, '#fff', 400], [note, 14, '#7be88a', 800]]
+}
+
+function finger(x, y, press, shown) {
+  if (shown <= 0) return
+  g.save()
+  g.globalAlpha = shown
+  if (press > 0 && press < 1) {
+    g.lineWidth = 3
+    g.strokeStyle = `rgba(255,214,0,${1 - press})`
+    g.beginPath(); g.arc(x, y, 14 + press * 34, 0, 7); g.stroke()
+  }
+  g.fillStyle = '#ffffffb0'; g.strokeStyle = '#0009'; g.lineWidth = 2
+  g.beginPath(); g.arc(x, y, press > 0 && press < 0.5 ? 13 : 17, 0, 7); g.fill(); g.stroke()
+  g.restore()
+}
+
+function statusBar() {
+  text('14:03', 26, 23, 13, INK, {weight: 600})
+  round(312, 13, 20, 10, 3, null, INK)
+  round(314, 15, 13, 6, 1, INK)
+}
+
+function appBars() {
+  g.fillStyle = SURFACE
+  g.fillRect(0, 0, 360, TOP)
+  statusBar()
+  text(say('牌上有名', 'PlateWho'), 16, 54, 21, INK)
+  ;['log', 'bell', 'flash', 'list', 'globe'].forEach((n, i) => icon(n, 150 + i * 46, 47, '#cfc7b2'))
+  g.fillStyle = '#000'
+  g.fillRect(0, BOTTOM, 360, 760 - BOTTOM)
+  icon('zoom', 28, 694, '#cfc7b2')
+  round(60, 692, 230, 4, 2, '#3a3629')
+  g.fillStyle = GOLD
+  g.beginPath(); g.arc(66, 694, 9, 0, 7); g.fill()
+  text('1.0×', 344, 699, 14, INK, {align: 'right'})
+  text(say('焦距', 'Focus'), 16, 735, 14, INK)
+  round(60, 714, 62, 32, 9, '#4d4427')
+  text(say('自動', 'Auto'), 91, 735, 14, '#f3e6b8', {align: 'center'})
+  text(say('遠', 'Far'), 134, 735, 13, '#aaa391')
+  round(162, 728, 120, 4, 2, '#26241c')
+  g.fillStyle = '#7d6f3e'
+  g.beginPath(); g.arc(196, 730, 9, 0, 7); g.fill()
+  text(say('近', 'Near'), 294, 735, 13, '#aaa391')
+}
+
+// 拉下通知列：車牌照片、時間、遇到誰。
+function notification(down) {
+  if (down <= 0) return
+  g.fillStyle = `rgba(0,0,0,${0.62 * down})`
+  g.fillRect(0, 0, 360, 760)
+  g.save()
+  g.translate(0, (down - 1) * 190)
+  round(0, -30, 360, 212, 24, '#22211d')
+  statusBar()
+  text('14:03', 20, 66, 30, INK)
+  round(12, 82, 336, 84, 20, '#38362e')
+  round(26, 94, 18, 18, 9, YELLOW)
+  icon2('bell', 35, 103)
+  text(say('牌上有名', 'PlateWho'), 51, 108, 12, '#c9c4b3')
+  plateFace(26, 121, 66, 30, SILVER.plate)
+  const [name, note] = say(SILVER.zh, SILVER.en)
+  text(say(`14:03 - 遇到「${name}」（${note}）`, `14:03 - Spotted “${name}” (${note})`), 102, 141, 14, '#fff', {weight: 600, width: 234})
+  g.restore()
+}
+function icon2(name, x, y) {
+  g.save()
+  g.translate(x, y); g.scale(0.55, 0.55)
+  icon(name, 0, 0, '#241a00')
+  g.restore()
+}
+
+// 提醒的聲波，從螢幕中間往外擴。
+function ringing(t, a, b) {
+  if (t < a || t > b) return
+  for (let i = 0; i < 3; i++) {
+    const k = ((t - a) / 1.1 + i / 3) % 1
+    g.lineWidth = 7 * (1 - k)
+    g.strokeStyle = `rgba(255,214,0,${(1 - k) * 0.75 * during(t, a, b)})`
+    round(6 + 14 * k, 6 + 14 * k, 348 - 28 * k, 748 - 28 * k, 32, null, g.strokeStyle)
+  }
+}
+
+function field(label, value, y, h, caret) {
+  g.lineWidth = caret ? 2 : 1
+  round(16, y, 328, h, 5, null, caret ? GOLD : '#989077')
+  g.font = `400 12px ${FONT}`
+  g.fillStyle = SURFACE
+  g.fillRect(27, y - 4, g.measureText(label).width + 10, 8)
+  text(label, 32, y + 4, 12, caret ? GOLD : '#cfc7b2')
+  text(value, 32, y + 34, 17, INK)
+  if (caret) { g.fillStyle = GOLD; g.fillRect(34 + g.measureText(value).width, y + 18, 2, 21) }
+}
+function form(up, t, [name, note]) {
+  if (up <= 0) return
+  g.save()
+  g.translate(0, (1 - up) * 760)
+  g.fillStyle = SURFACE
+  g.fillRect(0, 0, 360, 760)
+  statusBar()
+  text(say('新增車牌', 'New plate'), 16, 72, 22, INK)
+  const typed = (s, a, b) => s.slice(0, Math.round(s.length * clamp((t - a) / (b - a))))
+  field(say('車牌號碼', 'Plate number'), RED.plate, 104, 54)
+  field(say('暱稱', 'Nickname'), typed(name, 11.5, 12.2), 182, 54, t < 12.35)
+  field(say('備註', 'Note'), typed(note, 12.5, 13.3), 260, 90, t >= 12.35 && t < 13.5)
+  const pressed = t > 14.05 && t < 14.3
+  round(16, 382, 328, 44, 22, pressed ? '#f0dc8c' : GOLD)
+  text(say('儲存', 'Save'), 180, 410, 16, '#3a2f00', {align: 'center', weight: 600})
+  g.restore()
+}
+
+function draw(t) {
+  g.setTransform(canvas.width / 360, 0, 0, canvas.height / 760, 0, 0)
+  g.clearRect(0, 0, 360, 760)
+  g.save()
+  g.beginPath(); g.rect(0, TOP, 360, BOTTOM - TOP); g.clip()
+  // 填表單時停在路口
+  const go = t < 9.4 ? t : t < 15 ? 9.4 + (1 - Math.exp(-(t - 9.4) * 2)) / 2 : 9.9 + (t - 15) * ease((t - 15) / 1.2)
+  street(go * 0.9)
+  const bob = Math.sin(go * 9) * 0.7, sway = Math.sin(go * 1.7) * 7
+  const first = t < 8.6
+  let p, c
+  if (first) {
+    c = SILVER
+    const near = ease(t / 2.4), away = ease((t - 7.6) / 1)
+    p = car(c, {x: mix(46, 0, near) + sway * near + away * -330, size: mix(0.42, 1.02, near) - away * 0.15, tilt: Math.sin(t * 1.3) * 0.02 - away * 0.05, bob})
+  } else {
+    c = RED
+    const near = ease((t - 8.4) / 1.1)
+    p = car(c, {x: mix(330, 0, near) + sway * 0.5, size: mix(0.86, 1.02, near), tilt: 0.05 - ease((t - 15) / 2) * 0.05, bob})
+  }
+  frame(p, first ? during(t, 0.5, 8.2, 0.15) : ease((t - 9.05) / 0.15))
+  let at = null
+  if (first) bubble(p, known(c), Math.min(ease((t - 1) / 0.35), ease((8 - t) / 0.2)))
+  else if (t < 14.6) at = bubble(p, [[c.plate, 22, '#fff', 400]], ease((t - 9.35) / 0.35))
+  else bubble(p, known(c), ease((t - 15.2) / 0.35))
+  g.restore()
+  appBars()
+  if (at) finger(mix(320, at.x + 10, ease((t - 9.7) / 0.7)), mix(640, at.y + 8, ease((t - 9.7) / 0.7)), (t - 10.5) / 0.4, during(t, 9.7, 11.1, 0.25))
+  ringing(t, 4.7, 6)
+  notification(Math.min(ease((t - 5.3) / 0.5), ease((7.6 - t) / 0.4)))
+  form(Math.min(ease((t - 10.8) / 0.4), ease((14.9 - t) / 0.4)), t, say(RED.zh, RED.en))
+  finger(mix(330, 200, ease((t - 13.4) / 0.6)), mix(620, 410, ease((t - 13.4) / 0.6)), (t - 14.05) / 0.4, during(t, 13.4, 14.7, 0.25))
+  const black = Math.max(ease(1 - t / 0.3), ease((t - END + 0.4) / 0.4)) // 循環接點淡入淡出
+  if (black > 0) { g.fillStyle = `rgba(23,20,12,${black})`; g.fillRect(0, 0, 360, 760) }
+}
+
+const steps = [...document.querySelectorAll('.demo li button')], play = document.querySelector('#play')
+let time = 2.9, last = 0, seen = false, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches
+function render() {
+  draw(time)
+  const now = STEPS.findLastIndex(s => time >= s)
+  steps.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'))
+  canvas.setAttribute('aria-label', say('App 使用示意動畫，內容見旁邊的四個步驟', 'Animated demo of the app; the four steps are described next to it'))
+  play.textContent = playing ? say('暫停', 'Pause') : say('播放', 'Play')
+}
+function tick(now) {
+  if (!playing || !seen) { last = 0; return }
+  if (last) time = (time + Math.min(0.1, (now - last) / 1000)) % END
+  last = now
+  render()
+  requestAnimationFrame(tick)
+}
+const start = () => { if (!last && playing && seen) { last = performance.now(); requestAnimationFrame(tick) } }
+function toggle() { playing = !playing; render(); start() }
+play.addEventListener('click', toggle)
+canvas.addEventListener('click', toggle)
+steps.forEach((b, i) => b.addEventListener('click', () => {
+  time = STEPS[i] + 0.35
+  if (!playing) time = [2.9, 6.5, 13.5, 17][i] // 沒在播放時，直接看這一步的重點畫面
+  render()
+}))
+document.querySelector('#lang').addEventListener('click', render)
+// 捲到看得見時才播，不浪費電。
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; start() }).observe(canvas)
+render()
+}
 </script>
 </body>
 </html>
