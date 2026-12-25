@@ -1,12 +1,12 @@
 {
-  "version": "1.1.2",
-  "build": 23,
-  "notes": "新增英文介面，點主畫面右上角的地球圖示切換；對焦滑桿加上「焦距」字樣",
-  "notes_en": "Now available in English. Tap the globe icon at the top right to change the language. The focus slider has a label.",
+  "version": "1.3.2",
+  "build": 33,
+  "notes": "遇到名單上的車可以用聲音、震動、通知列提醒，有 10 種音效，每台車能設不同的（主畫面鈴鐺，預設關閉）；新增事件記錄，記下時間、位置、暱稱和備註（鈴鐺裡打開，點旁邊的時鐘圖示查看）；通知和記錄都附上當下的車牌照片；漫畫式泡泡；移除「+」鈕，點黃框或泡泡就能新增；畫面更簡潔；每次打開都是自動對焦",
+  "notes_en": "New alerts (sound, vibration, notification) with 10 sounds, different for each car if you like: tap the bell; all off by default. New event log with time and location: turn it on under the bell and tap the clock icon to see it. Both include a photo of the plate. New comic-style bubble and a cleaner screen. The + button is gone: tap the frame or bubble to add a plate. Focus always starts in auto.",
   "files": {
     "arm64-v8a": {
-      "size": 61100369,
-      "sha256": "e5623b97d1c185150ed529b2a2231a5966ba08633b22c449aa8527d94ff966df"
+      "size": 62057777,
+      "sha256": "8bbb7527047f8aef2db792567bfb399b0995c973a1f56a052b274213de59b765"
     }
   }
 }

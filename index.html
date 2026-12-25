@@ -37,7 +37,7 @@ figure img{display:block;width:210px;height:210px;border-radius:15px;margin-bott
 dl{margin:0}
 dl div{display:grid;grid-template-columns:8em 1fr;align-items:start;gap:14px;padding:12px 0}
 dt{font-weight:700;border-radius:9px;text-align:center;padding:5px 0;background:#49493f}
-dt.name{background:#ffcb2e;color:#241a00}dt.maybe{background:#8a5a00}dt.none{background:#6d4c1f}dt.box{background:none;box-shadow:inset 0 0 0 2px #ffd600}
+dt.box{background:none;box-shadow:inset 0 0 0 2px #ffd600}
 dd{margin:0}dd small{display:block;font-size:14px}
 #lang{font:inherit;color:#ffd600;background:none;border:1px solid #ffd600;border-radius:99px;padding:3px 14px;margin-right:14px;cursor:pointer}
 .gallery i{font-style:normal}
@@ -56,7 +56,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <main>
 <header>
 <div class="brand"><img src="icon.png" alt=""><span data-en="PlateWho">牌上有名</span></div>
-<small><button id="lang" type="button" lang="en">English</button><span data-en="Android 7.0 or later">Android 7.0 以上</span>　/　<span id="version">v1.1.2</span></small>
+<small><button id="lang" type="button" lang="en">English</button><span data-en="Android 7.0 or later">Android 7.0 以上</span>　/　<span id="version">v1.3.2</span></small>
 </header>
 
 <section class="hero">
@@ -65,7 +65,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <h1 data-en="See the plate,&lt;br&gt;know who.">車牌一對，<br>牌上有名。</h1>
 <p data-en="A yellow frame follows every Taiwan plate the camera sees.&lt;br&gt;If it’s on your list, the nickname and note appear right above it.">鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示暱稱和備註。</p>
 <p data-en="No photos to take, no account needed.&lt;br&gt;Images and your list stay on your phone.">不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
-<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.1.2/plate_scanner_arm64-v8a.apk" data-en="↓　Download for Android">↓　下載 Android 安裝檔</a>
+<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.3.2/plate_scanner_arm64-v8a.apk" data-en="↓　Download for Android">↓　下載 Android 安裝檔</a>
 <small><span id="size">60 MB</span>　·　<span data-en="Works on Wi-Fi or mobile data. Open this page in Chrome on your phone.">Wi-Fi 或行動網路都能下載，請用手機 Chrome 開啟</span></small>
 </div>
 <figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption data-en="Scan with an Android phone">用 Android 手機掃碼下載</figcaption></figure>
@@ -76,7 +76,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <p data-en="Sample screens. Plates and nicknames are made up. Tap a picture to enlarge.">以下為示意畫面，車牌和暱稱都是虛構的。點圖可放大。</p>
 <div class="gallery">
 <a href="step-scan.webp"><img loading="lazy" width="720" height="1584" src="step-scan.webp" data-alt="Scanning screen: a yellow frame around plate ABC-1234 with a bubble that says Emma" alt="掃描畫面，黃框框住車牌 ABC-1234，上方泡泡顯示王小明"><span>01</span><i data-en="Aim at a plate, see the nickname">對準車牌，看到暱稱</i></a>
-<a href="step-new.webp"><img loading="lazy" width="720" height="1584" src="step-new.webp" data-alt="A tilted plate XYZ-5678 showing only its number, with a plus button at the bottom right" alt="傾斜的車牌 XYZ-5678 只顯示車牌號碼，右下角有加號鈕"><span>02</span><i data-en="New plate? Tap + to save it">新車牌，按「+」記下</i></a>
+<a href="step-new.webp"><img loading="lazy" width="720" height="1584" src="step-new.webp" data-alt="A tilted plate XYZ-5678 showing only its number" alt="傾斜的車牌 XYZ-5678 只顯示車牌號碼"><span>02</span><i data-en="New plate? Tap the bubble to save it">新車牌，點泡泡記下</i></a>
 <a href="step-form.webp"><img loading="lazy" width="720" height="1584" src="step-form.webp" data-alt="Edit screen with plate number, nickname and note" alt="編輯頁，可以填寫車牌、暱稱和備註"><span>03</span><i data-en="Add a nickname and a note">填上暱稱與備註</i></a>
 <a href="step-list.webp"><img loading="lazy" width="720" height="1584" src="step-list.webp" data-alt="List of five saved plates with search and add" alt="車牌資料庫，列出五筆資料，可以搜尋和新增"><span>04</span><i data-en="Search your list any time">名單隨時搜尋</i></a>
 </div>
@@ -86,9 +86,9 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <h2 data-en="What do the bubbles mean?">泡泡上的字是什麼意思？</h2>
 <p data-en="It also works while you or the car are moving. The thin frame follows the plate and the bubble shows what was found.">手機或車子在動也能認。細黃框會跟著車牌移動，泡泡告訴你查到了什麼。</p>
 <dl>
-<div><dt class="name" data-en="Nickname">暱稱</dt><dd data-en="This plate is on your list&lt;small&gt;The second line shows the plate and note.&lt;/small&gt;">名單裡有這面車牌<small>第二行是車牌和備註。</small></dd></div>
+<div><dt class="name" data-en="Nickname">暱稱</dt><dd data-en="This plate is on your list&lt;small&gt;The plate is above it in gray, the note below in green.&lt;/small&gt;">名單裡有這面車牌<small>上面灰字是車牌，下面綠字是備註。</small></dd></div>
 <div><dt class="maybe" data-en="Maybe …">可能是 ○○</dt><dd data-en="Only the digits are on your list, and they match&lt;small&gt;Different cars can share the same digits. Tap to confirm and save the full plate.&lt;/small&gt;">名單只記了尾號，而且尾號相同<small>不同的車可能尾號一樣。點一下確認後，可以補成完整車牌。</small></dd></div>
-<div><dt class="none" data-en="Plate only">只有車牌</dt><dd data-en="Not on your list&lt;small&gt;Tap + or the bubble to add it.&lt;/small&gt;">名單裡沒有這面車牌<small>按「+」或點泡泡就能新增。</small></dd></div>
+<div><dt class="none" data-en="Plate only">只有車牌</dt><dd data-en="Not on your list&lt;small&gt;Tap the frame or bubble to add it.&lt;/small&gt;">名單裡沒有這面車牌<small>點黃框或泡泡就能新增。</small></dd></div>
 <div><dt data-en="Note only">只有備註</dt><dd data-en="Saved, but without a nickname&lt;small&gt;Tap the bubble to add one. Without a note either, only the plate is shown.&lt;/small&gt;">已經記下車牌，但還沒寫暱稱<small>點泡泡補上。備註也沒寫時，只顯示車牌。</small></dd></div>
 <div><dt class="box" data-en="Frame only">只有黃框</dt><dd data-en="Plate found, still reading it&lt;small&gt;Move closer, hold steady, or zoom in with the slider.&lt;/small&gt;">找到車牌，還在讀號碼<small>靠近一點、拿穩，或用下方滑桿放大。</small></dd></div>
 </dl>
@@ -106,10 +106,12 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <details open><summary data-en="How to use it">如何使用</summary>
 <ol>
 <li data-en="&lt;b&gt;Aim at a plate.&lt;/b&gt; A tilted or side view is fine. If it’s far away, zoom in with the slider or two fingers."><b>對準車牌。</b>斜一點、側一點也可以，太遠請用滑桿或雙指放大。</li>
-<li data-en="&lt;b&gt;Lock the focus.&lt;/b&gt; If the camera keeps losing focus, use the “Focus” slider at the bottom: left for far, right for near. Tap “Auto” to go back to auto focus."><b>固定對焦遠近。</b>鏡頭一直跑焦時，拉最下面的「焦距」滑桿，往左對遠處、往右對近處，鏡頭就會固定在那裡。按「自動」恢復自動對焦。</li>
-<li data-en="&lt;b&gt;Save a new plate.&lt;/b&gt; The + button shows the number it just read. Tap it to save."><b>記下新車牌。</b>右下角的「+」會寫出目前讀到的號碼，按下去就存進名單。</li>
+<li data-en="&lt;b&gt;Lock the focus.&lt;/b&gt; If the camera keeps losing focus, use the “Focus” slider at the bottom: left for far, right for near. Tap “Auto” to go back to auto focus. The app always starts in auto."><b>固定對焦遠近。</b>鏡頭一直跑焦時，拉最下面的「焦距」滑桿，往左對遠處、往右對近處，鏡頭就會固定在那裡。按「自動」恢復自動對焦；每次重新打開 App 也都是自動。</li>
+<li data-en="&lt;b&gt;Save a new plate.&lt;/b&gt; Tap the yellow frame or bubble. The number is filled in for you; add a nickname and save."><b>記下新車牌。</b>點黃框或泡泡，號碼會自動帶入，填好暱稱再按儲存。</li>
 <li data-en="&lt;b&gt;Edit.&lt;/b&gt; Tap the frame or bubble to change the nickname and note."><b>修改資料。</b>點黃框或泡泡，就能編輯暱稱和備註。</li>
 <li data-en="&lt;b&gt;Manage your list.&lt;/b&gt; Tap the list icon at the top right to search, add, edit and delete."><b>管理名單。</b>點右上角的清單圖示，可以搜尋、新增、修改和刪除。</li>
+<li data-en="&lt;b&gt;Get alerts.&lt;/b&gt; Tap the bell at the top right to turn on sound, vibration or a notification when a car on your list appears. All are off by default and work while the app is scanning. Choose the default sound, or a different one for each car, from 10 built-in sounds or your own audio files. You can turn off single cars on their edit page."><b>遇到時提醒。</b>點右上角的鈴鐺，可以分別打開聲音、震動和通知列提醒，預設都是關閉。App 開著掃描時才會提醒。音效有 10 種可以選，也能用自己的音效檔，也能替每台車設定不同的音效。不想被某台車提醒，可以在它的編輯頁單獨關閉。</li>
+<li data-en="&lt;b&gt;Event log.&lt;/b&gt; Turn it on under the bell to save a photo of the plate, the time, location, nickname and note each time. Tap the clock icon next to the bell to see the list, view entries on a map or delete them."><b>事件記錄。</b>同樣在鈴鐺裡打開，會記下當下的車牌照片、時間、位置、暱稱和備註，點鈴鐺旁的時鐘圖示就能看列表，可以在地圖上查看或刪除。</li>
 <li data-en="&lt;b&gt;Change the language.&lt;/b&gt; The app follows your phone. To choose another, tap the globe icon at the top right."><b>切換語言。</b>預設跟著手機。要自己選，請點主畫面右上角的地球圖示。</li>
 <li data-en="&lt;b&gt;At night.&lt;/b&gt; Tap the flash icon at the top right to turn on the flashlight."><b>晚上使用。</b>點右上角的閃電圖示，打開手電筒。</li>
 </ol>
@@ -117,7 +119,7 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 
 <details><summary data-en="Troubleshooting">遇到問題</summary>
 <p data-en="&lt;b&gt;Can’t install it?&lt;/b&gt; The app needs a 64-bit Android phone, which most recent phones are."><b>手機說無法安裝？</b>這個版本適用 64 位元的 Android 手機，近年的手機大多可以。</p>
-<p data-en="&lt;b&gt;Not reading a plate?&lt;/b&gt; Check the small text at the bottom. If it says “No plate found”, move closer or zoom in, and avoid strong glare. Only Taiwan plates are supported."><b>一直讀不到？</b>看畫面底部的小字。顯示「沒有找到車牌」時，請靠近或放大，並避開強烈反光。</p>
+<p data-en="&lt;b&gt;Not reading a plate?&lt;/b&gt; If no yellow frame appears, move closer or zoom in, and avoid strong glare. Only Taiwan plates are supported."><b>一直讀不到？</b>沒有出現黃框時，請靠近或放大，並避開強烈反光。</p>
 <p data-en="&lt;b&gt;Wrong number?&lt;/b&gt; Blurry, covered or fast-moving plates can be misread. Check the number before you save it."><b>號碼讀錯？</b>字跡模糊、被遮住或晃動太大都可能讀錯。存檔前請核對一次。</p>
 <p data-en="&lt;b&gt;Is there an iPhone version?&lt;/b&gt; Only Android for now."><b>有 iPhone 版嗎？</b>目前只有 Android 版。</p>
 </details>
@@ -128,8 +130,8 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 </details>
 
 <details><summary data-en="Privacy">隱私</summary>
-<p data-en="Plates are read on your phone. Images are never saved or uploaded, and your list and usage are never sent anywhere. The app only connects to GitHub to check for and download updates. Your phone’s own backup may include your list, depending on your settings.">辨識在手機上完成，不會儲存或上傳影像，也不會傳送名單或使用統計。App 只有在檢查和下載更新時會連到 GitHub。手機的系統備份可能包含名單，是否備份由你的手機設定決定。</p>
-<p data-en="Plates and nicknames are personal data. Use the app only with consent or for lawful purposes.">車牌和暱稱屬於個人資料，請在取得同意或合法的用途下使用。</p>
+<p data-en="Plates are read on your phone. Images are never uploaded. The only images saved are small photos of plates on your list: in the event log if you turn it on, and in the notification if you turn that on. Your list, event log and usage are never sent anywhere. Location is used only if you turn on the event log, only while scanning, and stays on your phone; it goes to your map app only when you tap “Open map”. The app only connects to GitHub to check for and download updates. Your phone’s own backup may include your list and event log, depending on your settings.">辨識在手機上完成，不會上傳影像，也不會傳送名單、事件記錄或使用統計。只有打開「事件記錄」或「通知列提醒」時，才會留下名單上車輛的車牌小照片，分別放在記錄和通知裡，其他畫面都不儲存。只有你打開「事件記錄」後，掃描時才會定位，位置只存在手機裡；你按「開啟地圖」時，才會把該筆位置交給地圖 App。App 只有在檢查和下載更新時會連到 GitHub。手機的系統備份可能包含名單和事件記錄，是否備份由你的手機設定決定。</p>
+<p data-en="Plates, nicknames and where you saw a car are personal data. Use the app only with consent or for lawful purposes.">車牌、暱稱和遇到的地點都屬於個人資料，請在取得同意或合法的用途下使用。</p>
 </details>
 </main>
 <script>
