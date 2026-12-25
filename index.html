@@ -85,12 +85,13 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <h2 data-en="See how it works">看看牌上有名怎麼用</h2>
 <p data-en="Sample screens. Plates and nicknames are made up. Tap a picture to enlarge.">以下為示意畫面，車牌和暱稱都是虛構的。點圖可放大。</p>
 <div class="demo">
-<canvas id="demo" width="720" height="1520" role="img" aria-label="App 使用示意動畫，內容見旁邊四個步驟"></canvas>
+<canvas id="demo" width="720" height="1520" role="img" aria-label="App 使用示意動畫，內容見旁邊五個步驟"></canvas>
 <div><ol>
 <li><button type="button"><b data-en="Aim at a plate, know who it is">對準車牌，就知道是誰</b><span data-en="The frame follows the car. The bubble shows the nickname and note.">黃框跟著車走，泡泡顯示暱稱和備註。</span></button></li>
 <li><button type="button"><b data-en="Get alerts for cars on your list">名單上的車，可以提醒你</b><span data-en="Choose sound, vibration or a notification. All off by default.">聲音、震動、通知列，自己選，預設關閉。</span></button></li>
 <li><button type="button"><b data-en="New car? Tap the bubble to save it">沒看過的車，點泡泡記下</b><span data-en="The number is filled in. Add a nickname and save.">號碼自動帶入，填好暱稱就能儲存。</span></button></li>
 <li><button type="button"><b data-en="Next time, you’ll know the name">下次遇到，就叫得出名字</b><span data-en="Your list stays on your phone.">名單只留在你的手機裡。</span></button></li>
+<li><button type="button"><b data-en="See when, where and who">何時、在哪、遇過誰，都有記錄</b><span data-en="Tap the map icon to see the place. The log stays on your phone and is never uploaded. Off by default.">點地圖圖示看位置。只存在手機裡，不會上傳，預設關閉。</span></button></li>
 </ol><button id="play" type="button"></button></div>
 </div>
 <div class="gallery">
@@ -251,7 +252,7 @@ get.addEventListener('click', async event => {
 const canvas = document.querySelector('#demo'), g = canvas.getContext('2d')
 const FONT = 'system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'
 const YELLOW = '#ffd600', SURFACE = '#17140c', INK = '#ece6d6', GOLD = '#dcc56e'
-const STEPS = [0, 4.6, 8.6, 15], END = 19.5 // 每一步開始的秒數
+const STEPS = [0, 4.6, 8.6, 15, 18.2], END = 29.5 // 每一步開始的秒數
 const HORIZON = 372, TOP = 66, BOTTOM = 672 // 鏡頭畫面的範圍
 const ICONS = Object.fromEntries(Object.entries({
   log: 'M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z',
@@ -601,8 +602,107 @@ function draw(t) {
   notification(Math.min(ease((t - 5.3) / 0.5), ease((7.6 - t) / 0.4)))
   form(Math.min(ease((t - 10.8) / 0.4), ease((14.9 - t) / 0.4)), t, say(RED.zh, RED.en))
   finger(mix(330, 200, ease((t - 13.4) / 0.6)), mix(620, 410, ease((t - 13.4) / 0.6)), (t - 14.05) / 0.4, during(t, 13.4, 14.7, 0.25))
+  log(Math.min(ease((t - 19.1) / 0.4), 1), t)
+  finger(mix(300, 150, ease((t - 18.3) / 0.5)), mix(300, 49, ease((t - 18.3) / 0.5)), (t - 18.85) / 0.4, during(t, 18.3, 19.4, 0.25))
+  map(Math.min(ease((t - 22.1) / 0.4), ease((25.6 - t) / 0.4)), t)
+  finger(mix(330, 314, ease((t - 21) / 0.6)), mix(560, rowY(1) + 44, ease((t - 21) / 0.6)), (t - 21.7) / 0.4, during(t, 21, 22.3, 0.25))
+  privacy(during(t, 26, END + 1, 0.35))
   const black = Math.max(ease(1 - t / 0.3), ease((t - END + 0.4) / 0.4)) // 循環接點淡入淡出
   if (black > 0) { g.fillStyle = `rgba(23,20,12,${black})`; g.fillRect(0, 0, 360, 760) }
+}
+
+// 事件記錄：什麼時候、在哪裡遇到誰。
+const EVENTS = [[RED, '2026/12/25 14:03'], [SILVER, '2026/12/25 14:03'],
+  [{plate: 'DEF-5566', zh: ['李小華', '社區 B 棟'], en: ['Olivia', 'Building B']}, '2026/12/24 08:12']]
+const ROW = 92, rowY = i => 104 + i * ROW
+function log(up, t) {
+  if (up <= 0) return
+  g.save()
+  g.translate(0, (1 - up) * 760)
+  g.fillStyle = SURFACE
+  g.fillRect(0, 0, 360, 760)
+  statusBar()
+  text(say('事件記錄（3）', 'Event log (3)'), 16, 72, 21, INK)
+  text(say('全部刪除', 'Delete all'), 344, 71, 13, GOLD, {align: 'right', weight: 600})
+  EVENTS.forEach(([c, when], i) => {
+    const y = rowY(i), [name, note] = say(c.zh, c.en)
+    if (i === 1 && t > 21.7 && t < 22.1) round(290, y + 20, 48, 48, 24, '#ffffff24')
+    round(15, y + 24, 78, 36, 4, '#4a4d55')
+    plateFace(18, y + 26, 72, 32, c.plate)
+    text(name, 108, y + 20, 17, INK)
+    text(when, 108, y + 41, 14, '#cfc7b2')
+    text(c.plate, 108, y + 60, 14, '#cfc7b2')
+    text(note, 108, y + 79, 14, '#cfc7b2')
+    g.lineWidth = 2; g.strokeStyle = '#cfc7b2'; g.lineJoin = 'round'
+    g.beginPath() // 地圖圖示
+    for (const [x, dy] of [[-9, -6], [-3, -9], [3, -6], [9, -9], [9, 6], [3, 9], [-3, 6], [-9, 9]]) g.lineTo(314 + x, y + 44 + dy)
+    g.closePath()
+    g.moveTo(311, y + 35); g.lineTo(311, y + 50); g.moveTo(317, y + 38); g.lineTo(317, y + 53)
+    g.stroke()
+  })
+  g.restore()
+}
+
+// 手機的地圖 App，圖釘標出遇到的位置；街道是虛構的。
+function map(up, t) {
+  if (up <= 0) return
+  g.save()
+  g.translate(0, (1 - up) * 760)
+  g.beginPath(); g.rect(0, 0, 360, 760); g.clip()
+  g.fillStyle = '#e9e6dc'
+  g.fillRect(0, 0, 360, 760)
+  g.save()
+  const zoom = mix(0.8, 1, ease((t - 22.4) / 1.2))
+  g.translate(180, 380); g.scale(zoom, zoom); g.rotate(-0.16)
+  round(-330, -190, 190, 150, 10, '#bfdcae')
+  round(60, 120, 200, 130, 10, '#bfdcae')
+  const roads = [[-500, -220, 500, -220, 12], [-500, 90, 500, 90, 12], [-500, 280, 500, 280, 14], [-120, -600, -120, 600, 12], [150, -600, 150, 600, 12],
+    [-500, -30, 500, -30, 26], [20, -600, 20, 600, 26]]
+  g.lineCap = 'butt'
+  for (const [extra, color] of [[4, '#cbc6b8'], [0, '#fff']]) {
+    g.strokeStyle = color
+    for (const [a, b, c, d, w] of roads) { g.lineWidth = w + extra; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke() }
+  }
+  g.lineWidth = 40; g.strokeStyle = '#a9cfe6'
+  g.beginPath(); g.moveTo(-500, -420); g.quadraticCurveTo(0, -260, 500, -400); g.stroke()
+  g.restore()
+  const drop = ease((t - 22.8) / 0.4), y = 350 - (1 - drop) * 90
+  if (drop > 0) {
+    g.save()
+    g.globalAlpha = drop
+    g.fillStyle = '#0003'
+    g.beginPath(); g.ellipse(198, 350, 13, 5, 0, 0, 7); g.fill()
+    g.fillStyle = '#d93025'
+    g.beginPath(); g.arc(198, y - 40, 19, Math.PI * 0.86, Math.PI * 0.14); g.quadraticCurveTo(207, y - 18, 198, y); g.quadraticCurveTo(189, y - 18, 180.5, y - 32); g.fill()
+    g.fillStyle = '#fff'
+    g.beginPath(); g.arc(198, y - 40, 7, 0, 7); g.fill()
+    g.restore()
+  }
+  g.fillStyle = '#fffffff2'
+  g.fillRect(0, 0, 360, 34)
+  text('14:03', 26, 23, 13, '#222', {weight: 600})
+  round(16, 46, 328, 46, 23, '#fff')
+  text(say('地圖', 'Maps'), 38, 75, 16, '#333')
+  g.restore()
+}
+
+function privacy(shown) {
+  if (shown <= 0) return
+  g.save()
+  g.globalAlpha = shown
+  g.fillStyle = '#000000b8'
+  g.fillRect(0, 0, 360, 760)
+  g.translate(180, 400); g.scale(0.92 + 0.08 * shown, 0.92 + 0.08 * shown); g.translate(-180, -400)
+  round(30, 280, 300, 236, 26, YELLOW)
+  g.lineWidth = 9; g.strokeStyle = '#241a00'
+  g.beginPath(); g.arc(180, 338, 17, Math.PI, 0); g.stroke()
+  g.beginPath(); g.moveTo(163, 338); g.lineTo(163, 350); g.moveTo(197, 338); g.lineTo(197, 350); g.stroke()
+  round(150, 348, 60, 46, 9, '#241a00')
+  g.fillStyle = YELLOW
+  g.beginPath(); g.arc(180, 371, 6, 0, 7); g.fill()
+  text(say('記錄只存在這支手機', 'Your log stays on this phone'), 180, 440, 23, '#241a00', {weight: 700, align: 'center', width: 270})
+  text(say('不會上傳，也不用帳號', 'Never uploaded. No account.'), 180, 476, 17, '#3d3200', {weight: 600, align: 'center', width: 270})
+  g.restore()
 }
 
 const steps = [...document.querySelectorAll('.demo li button')], play = document.querySelector('#play')
@@ -611,7 +711,7 @@ function render() {
   draw(time)
   const now = STEPS.findLastIndex(s => time >= s)
   steps.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'))
-  canvas.setAttribute('aria-label', say('App 使用示意動畫，內容見旁邊的四個步驟', 'Animated demo of the app; the four steps are described next to it'))
+  canvas.setAttribute('aria-label', say('App 使用示意動畫，內容見旁邊的五個步驟', 'Animated demo of the app; the five steps are described next to it'))
   play.textContent = playing ? say('暫停', 'Pause') : say('播放', 'Play')
 }
 function tick(now) {
@@ -627,7 +727,7 @@ play.addEventListener('click', toggle)
 canvas.addEventListener('click', toggle)
 steps.forEach((b, i) => b.addEventListener('click', () => {
   time = STEPS[i] + 0.35
-  if (!playing) time = [2.9, 6.5, 13.5, 17][i] // 沒在播放時，直接看這一步的重點畫面
+  if (!playing) time = [2.9, 6.5, 13.5, 17, 20.4][i] // 沒在播放時，直接看這一步的重點畫面
   render()
 }))
 document.querySelector('#lang').addEventListener('click', render)
