@@ -1,12 +1,12 @@
 {
-  "version": "1.3.5",
-  "build": 36,
-  "notes": "黃框改成只顯示四個角落；打開 App 時提醒開車請勿手持行動裝置",
-  "notes_en": "The yellow frame now shows only its four corners. A reminder not to hold a mobile device while driving appears when the app opens.",
+  "version": "1.3.6",
+  "build": 37,
+  "notes": "黃框四個角落的線縮短",
+  "notes_en": "Shorter corner lines on the yellow frame.",
   "files": {
     "arm64-v8a": {
       "size": 62057861,
-      "sha256": "3e9ef3eee113c84ece55bba08170e8a9e264aa85f0fddf3016d94ec7d64b7c94"
+      "sha256": "1f19785d206d0693596e43f5637ec330f01ad966831a6a51f5e301d91072bceb"
     }
   }
 }
