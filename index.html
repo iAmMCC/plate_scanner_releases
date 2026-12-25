@@ -24,7 +24,7 @@ h1{font-size:clamp(36px,5vw,56px);line-height:1.23;letter-spacing:-.04em;margin:
 h2{margin:0;font-size:28px}
 .get{display:block;background:#ffd600;color:#241a00;padding:15px 24px;border-radius:15px;font-weight:700;font-size:18px;margin:24px 0 10px;text-decoration:none;text-align:center}
 .get:hover{background:#ffe04a}
-a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 figure{margin:0;text-align:center;padding:24px;border:1px solid #57523d;border-radius:28px;background:#ffffff08;flex:none}
 figure img{display:block;width:210px;height:210px;border-radius:15px;margin-bottom:10px}
 .block{border-top:1px solid #4d4a3c;padding:32px 0 36px}
@@ -39,6 +39,8 @@ dl div{display:grid;grid-template-columns:8em 1fr;align-items:start;gap:14px;pad
 dt{font-weight:700;border-radius:9px;text-align:center;padding:5px 0;background:#49493f}
 dt.name{background:#ffcb2e;color:#241a00}dt.maybe{background:#8a5a00}dt.none{background:#6d4c1f}dt.box{background:none;box-shadow:inset 0 0 0 2px #ffd600}
 dd{margin:0}dd small{display:block;font-size:14px}
+#lang{font:inherit;color:#ffd600;background:none;border:1px solid #ffd600;border-radius:99px;padding:3px 14px;margin-right:14px;cursor:pointer}
+.gallery i{font-style:normal}
 details{border-top:1px solid #4d4a3c;padding:16px 0}
 summary{font-weight:700;cursor:pointer}
 ol{padding-left:1.5em}li{margin:12px 0}b{color:#f8f5ea}
@@ -53,86 +55,117 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <body>
 <main>
 <header>
-<div class="brand"><img src="icon.png" alt=""><span>牌上有名</span></div>
-<small>Android 7.0 以上　/　<span id="version">v1.0.0</span></small>
+<div class="brand"><img src="icon.png" alt=""><span data-en="PlateWho">牌上有名</span></div>
+<small><button id="lang" type="button" lang="en">English</button><span data-en="Android 7.0 or later">Android 7.0 以上</span>　/　<span id="version">v1.1.2</span></small>
 </header>
 
 <section class="hero">
 <div>
-<div class="eyebrow">離線也能用</div>
-<h1>車牌一對，<br>牌上有名。</h1>
-<p>鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示暱稱和備註。</p>
-<p>不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
-<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.0.0/plate_scanner_arm64-v8a.apk">↓　下載 Android 安裝檔</a>
-<small><span id="size">60 MB</span>　·　Wi-Fi 或行動網路都能下載，請用手機 Chrome 開啟</small>
+<div class="eyebrow" data-en="Works offline">離線也能用</div>
+<h1 data-en="See the plate,&lt;br&gt;know who.">車牌一對，<br>牌上有名。</h1>
+<p data-en="A yellow frame follows every Taiwan plate the camera sees.&lt;br&gt;If it’s on your list, the nickname and note appear right above it.">鏡頭看到車牌，黃框馬上跟著走，<br>名單裡有的車，直接在上方顯示暱稱和備註。</p>
+<p data-en="No photos to take, no account needed.&lt;br&gt;Images and your list stay on your phone.">不用拍照，也不用登入。<br>影像和名單只留在你的手機裡。</p>
+<a class="get" id="get" href="https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/v1.1.2/plate_scanner_arm64-v8a.apk" data-en="↓　Download for Android">↓　下載 Android 安裝檔</a>
+<small><span id="size">60 MB</span>　·　<span data-en="Works on Wi-Fi or mobile data. Open this page in Chrome on your phone.">Wi-Fi 或行動網路都能下載，請用手機 Chrome 開啟</span></small>
 </div>
-<figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption>用 Android 手機掃碼下載</figcaption></figure>
+<figure><img src="qr.png" alt="本頁網址的 QR Code"><figcaption data-en="Scan with an Android phone">用 Android 手機掃碼下載</figcaption></figure>
 </section>
 
 <section class="block">
-<h2>看看牌上有名怎麼用</h2>
-<p>以下為示意畫面，車牌和暱稱都是虛構的。點圖可放大。</p>
+<h2 data-en="See how it works">看看牌上有名怎麼用</h2>
+<p data-en="Sample screens. Plates and nicknames are made up. Tap a picture to enlarge.">以下為示意畫面，車牌和暱稱都是虛構的。點圖可放大。</p>
 <div class="gallery">
-<a href="step-scan.webp"><img loading="lazy" width="720" height="1584" src="step-scan.webp" alt="掃描畫面，黃框框住車牌 ABC-1234，上方泡泡顯示王小明"><span>01</span>對準車牌，看到暱稱</a>
-<a href="step-new.webp"><img loading="lazy" width="720" height="1584" src="step-new.webp" alt="傾斜的車牌 XYZ-5678 只顯示車牌號碼，右下角有加號鈕"><span>02</span>新車牌，按「+」記下</a>
-<a href="step-form.webp"><img loading="lazy" width="720" height="1584" src="step-form.webp" alt="編輯頁，可以填寫車牌、暱稱和備註"><span>03</span>填上暱稱與備註</a>
-<a href="step-list.webp"><img loading="lazy" width="720" height="1584" src="step-list.webp" alt="車牌資料庫，列出五筆資料，可以搜尋和新增"><span>04</span>名單隨時搜尋</a>
+<a href="step-scan.webp"><img loading="lazy" width="720" height="1584" src="step-scan.webp" data-alt="Scanning screen: a yellow frame around plate ABC-1234 with a bubble that says Emma" alt="掃描畫面，黃框框住車牌 ABC-1234，上方泡泡顯示王小明"><span>01</span><i data-en="Aim at a plate, see the nickname">對準車牌，看到暱稱</i></a>
+<a href="step-new.webp"><img loading="lazy" width="720" height="1584" src="step-new.webp" data-alt="A tilted plate XYZ-5678 showing only its number, with a plus button at the bottom right" alt="傾斜的車牌 XYZ-5678 只顯示車牌號碼，右下角有加號鈕"><span>02</span><i data-en="New plate? Tap + to save it">新車牌，按「+」記下</i></a>
+<a href="step-form.webp"><img loading="lazy" width="720" height="1584" src="step-form.webp" data-alt="Edit screen with plate number, nickname and note" alt="編輯頁，可以填寫車牌、暱稱和備註"><span>03</span><i data-en="Add a nickname and a note">填上暱稱與備註</i></a>
+<a href="step-list.webp"><img loading="lazy" width="720" height="1584" src="step-list.webp" data-alt="List of five saved plates with search and add" alt="車牌資料庫，列出五筆資料，可以搜尋和新增"><span>04</span><i data-en="Search your list any time">名單隨時搜尋</i></a>
 </div>
 </section>
 
 <section class="block">
-<h2>泡泡上的字是什麼意思？</h2>
-<p>手機或車子在動也能認。細黃框會跟著車牌移動，泡泡告訴你查到了什麼。</p>
+<h2 data-en="What do the bubbles mean?">泡泡上的字是什麼意思？</h2>
+<p data-en="It also works while you or the car are moving. The thin frame follows the plate and the bubble shows what was found.">手機或車子在動也能認。細黃框會跟著車牌移動，泡泡告訴你查到了什麼。</p>
 <dl>
-<div><dt class="name">暱稱</dt><dd>名單裡有這面車牌<small>第二行是車牌和備註。</small></dd></div>
-<div><dt class="maybe">可能是 ○○</dt><dd>名單只記了尾號，而且尾號相同<small>不同的車可能尾號一樣。點一下確認後，可以補成完整車牌。</small></dd></div>
-<div><dt class="none">只有車牌</dt><dd>名單裡沒有這面車牌<small>按「+」或點泡泡就能新增。</small></dd></div>
-<div><dt>只有備註</dt><dd>已經記下車牌，但還沒寫暱稱<small>點泡泡補上。備註也沒寫時，只顯示車牌。</small></dd></div>
-<div><dt class="box">只有黃框</dt><dd>找到車牌，還在讀號碼<small>靠近一點、拿穩，或用下方滑桿放大。</small></dd></div>
+<div><dt class="name" data-en="Nickname">暱稱</dt><dd data-en="This plate is on your list&lt;small&gt;The second line shows the plate and note.&lt;/small&gt;">名單裡有這面車牌<small>第二行是車牌和備註。</small></dd></div>
+<div><dt class="maybe" data-en="Maybe …">可能是 ○○</dt><dd data-en="Only the digits are on your list, and they match&lt;small&gt;Different cars can share the same digits. Tap to confirm and save the full plate.&lt;/small&gt;">名單只記了尾號，而且尾號相同<small>不同的車可能尾號一樣。點一下確認後，可以補成完整車牌。</small></dd></div>
+<div><dt class="none" data-en="Plate only">只有車牌</dt><dd data-en="Not on your list&lt;small&gt;Tap + or the bubble to add it.&lt;/small&gt;">名單裡沒有這面車牌<small>按「+」或點泡泡就能新增。</small></dd></div>
+<div><dt data-en="Note only">只有備註</dt><dd data-en="Saved, but without a nickname&lt;small&gt;Tap the bubble to add one. Without a note either, only the plate is shown.&lt;/small&gt;">已經記下車牌，但還沒寫暱稱<small>點泡泡補上。備註也沒寫時，只顯示車牌。</small></dd></div>
+<div><dt class="box" data-en="Frame only">只有黃框</dt><dd data-en="Plate found, still reading it&lt;small&gt;Move closer, hold steady, or zoom in with the slider.&lt;/small&gt;">找到車牌，還在讀號碼<small>靠近一點、拿穩，或用下方滑桿放大。</small></dd></div>
 </dl>
 </section>
 
-<details open><summary>第一次安裝</summary>
+<details open><summary data-en="Installing for the first time">第一次安裝</summary>
 <ol>
-<li><b>下載並開啟。</b>下載完成後，點開「牌上有名.apk」。</li>
-<li><b>允許安裝。</b>手機若詢問是否允許瀏覽器安裝應用程式，請選允許，再返回繼續。</li>
-<li><b>允許使用相機。</b>第一次開啟時，請同意相機權限，才能辨識車牌。</li>
+<li data-en="&lt;b&gt;Download and open.&lt;/b&gt; When the download finishes, open “PlateWho.apk”."><b>下載並開啟。</b>下載完成後，點開「牌上有名.apk」。</li>
+<li data-en="&lt;b&gt;Allow the installation.&lt;/b&gt; If your phone asks whether the browser may install apps, allow it, then go back and continue."><b>允許安裝。</b>手機若詢問是否允許瀏覽器安裝應用程式，請選允許，再返回繼續。</li>
+<li data-en="&lt;b&gt;Allow the camera.&lt;/b&gt; The app needs it to read plates."><b>允許使用相機。</b>第一次開啟時，請同意相機權限，才能辨識車牌。</li>
 </ol>
-<p>剛安裝時名單是空的，請自己新增。</p>
+<p data-en="Your list starts empty. Add the plates you want to recognize.">剛安裝時名單是空的，請自己新增。</p>
 </details>
 
-<details open><summary>如何使用</summary>
+<details open><summary data-en="How to use it">如何使用</summary>
 <ol>
-<li><b>對準車牌。</b>斜一點、側一點也可以，太遠請用滑桿或雙指放大。</li>
-<li><b>固定對焦遠近。</b>鏡頭一直跑焦時，拉最下面的滑桿，往左對遠處、往右對近處，鏡頭就會固定在那裡。按「自動」恢復自動對焦。</li>
-<li><b>記下新車牌。</b>右下角的「+」會寫出目前讀到的號碼，按下去就存進名單。</li>
-<li><b>修改資料。</b>點黃框或泡泡，就能編輯暱稱和備註。</li>
-<li><b>管理名單。</b>點右上角的清單圖示，可以搜尋、新增、修改和刪除。</li>
-<li><b>晚上使用。</b>點右上角的閃電圖示，打開手電筒。</li>
+<li data-en="&lt;b&gt;Aim at a plate.&lt;/b&gt; A tilted or side view is fine. If it’s far away, zoom in with the slider or two fingers."><b>對準車牌。</b>斜一點、側一點也可以，太遠請用滑桿或雙指放大。</li>
+<li data-en="&lt;b&gt;Lock the focus.&lt;/b&gt; If the camera keeps losing focus, use the “Focus” slider at the bottom: left for far, right for near. Tap “Auto” to go back to auto focus."><b>固定對焦遠近。</b>鏡頭一直跑焦時，拉最下面的「焦距」滑桿，往左對遠處、往右對近處，鏡頭就會固定在那裡。按「自動」恢復自動對焦。</li>
+<li data-en="&lt;b&gt;Save a new plate.&lt;/b&gt; The + button shows the number it just read. Tap it to save."><b>記下新車牌。</b>右下角的「+」會寫出目前讀到的號碼，按下去就存進名單。</li>
+<li data-en="&lt;b&gt;Edit.&lt;/b&gt; Tap the frame or bubble to change the nickname and note."><b>修改資料。</b>點黃框或泡泡，就能編輯暱稱和備註。</li>
+<li data-en="&lt;b&gt;Manage your list.&lt;/b&gt; Tap the list icon at the top right to search, add, edit and delete."><b>管理名單。</b>點右上角的清單圖示，可以搜尋、新增、修改和刪除。</li>
+<li data-en="&lt;b&gt;Change the language.&lt;/b&gt; The app follows your phone. To choose another, tap the globe icon at the top right."><b>切換語言。</b>預設跟著手機。要自己選，請點主畫面右上角的地球圖示。</li>
+<li data-en="&lt;b&gt;At night.&lt;/b&gt; Tap the flash icon at the top right to turn on the flashlight."><b>晚上使用。</b>點右上角的閃電圖示，打開手電筒。</li>
 </ol>
 </details>
 
-<details><summary>遇到問題</summary>
-<p><b>手機說無法安裝？</b>這個版本適用 64 位元的 Android 手機，近年的手機大多可以。</p>
-<p><b>一直讀不到？</b>看畫面底部的小字。顯示「沒有找到車牌」時，請靠近或放大，並避開強烈反光。</p>
-<p><b>號碼讀錯？</b>字跡模糊、被遮住或晃動太大都可能讀錯。存檔前請核對一次。</p>
-<p><b>有 iPhone 版嗎？</b>目前只有 Android 版。</p>
+<details><summary data-en="Troubleshooting">遇到問題</summary>
+<p data-en="&lt;b&gt;Can’t install it?&lt;/b&gt; The app needs a 64-bit Android phone, which most recent phones are."><b>手機說無法安裝？</b>這個版本適用 64 位元的 Android 手機，近年的手機大多可以。</p>
+<p data-en="&lt;b&gt;Not reading a plate?&lt;/b&gt; Check the small text at the bottom. If it says “No plate found”, move closer or zoom in, and avoid strong glare. Only Taiwan plates are supported."><b>一直讀不到？</b>看畫面底部的小字。顯示「沒有找到車牌」時，請靠近或放大，並避開強烈反光。</p>
+<p data-en="&lt;b&gt;Wrong number?&lt;/b&gt; Blurry, covered or fast-moving plates can be misread. Check the number before you save it."><b>號碼讀錯？</b>字跡模糊、被遮住或晃動太大都可能讀錯。存檔前請核對一次。</p>
+<p data-en="&lt;b&gt;Is there an iPhone version?&lt;/b&gt; Only Android for now."><b>有 iPhone 版嗎？</b>目前只有 Android 版。</p>
 </details>
 
-<details><summary>怎麼更新？</summary>
-<p>App 每次開啟都會檢查新版。有新版就先下載好，下次開啟時安裝；用行動網路也會下載，每次約 60 MB。不想自動下載，可以在 App 裡關閉「自動更新」。</p>
-<p>第一次更新，手機會請你允許「牌上有名」安裝應用程式。更新不會清掉名單，但<b>移除 App 會刪掉所有資料</b>。</p>
+<details><summary data-en="Updates">怎麼更新？</summary>
+<p data-en="The app checks for a new version each time it opens, downloads it, and installs it the next time you open the app. This also happens on mobile data, about 60 MB each time. You can turn off “Automatic updates” in the app.">App 每次開啟都會檢查新版。有新版就先下載好，下次開啟時安裝；用行動網路也會下載，每次約 60 MB。不想自動下載，可以在 App 裡關閉「自動更新」。</p>
+<p data-en="The first time, your phone asks you to let PlateWho install apps. Updating keeps your list, but &lt;b&gt;uninstalling the app deletes everything&lt;/b&gt;.">第一次更新，手機會請你允許「牌上有名」安裝應用程式。更新不會清掉名單，但<b>移除 App 會刪掉所有資料</b>。</p>
 </details>
 
-<details><summary>隱私</summary>
-<p>辨識在手機上完成，不會儲存或上傳影像，也不會傳送名單或使用統計。App 只有在檢查和下載更新時會連到 GitHub。手機的系統備份可能包含名單，是否備份由你的手機設定決定。</p>
-<p>車牌和暱稱屬於個人資料，請在取得同意或合法的用途下使用。</p>
+<details><summary data-en="Privacy">隱私</summary>
+<p data-en="Plates are read on your phone. Images are never saved or uploaded, and your list and usage are never sent anywhere. The app only connects to GitHub to check for and download updates. Your phone’s own backup may include your list, depending on your settings.">辨識在手機上完成，不會儲存或上傳影像，也不會傳送名單或使用統計。App 只有在檢查和下載更新時會連到 GitHub。手機的系統備份可能包含名單，是否備份由你的手機設定決定。</p>
+<p data-en="Plates and nicknames are personal data. Use the app only with consent or for lawful purposes.">車牌和暱稱屬於個人資料，請在取得同意或合法的用途下使用。</p>
 </details>
 </main>
 <script>
+// 英文放在各元素的 data-en；依瀏覽器語言顯示，也能按右上角切換。
+const zhTitle = document.title
+const swaps = [...document.querySelectorAll('[data-en]')].map(e => [e, e.innerHTML])
+let english = false
+const say = (zh, en) => english ? en : zh
+function show(toEnglish) {
+  english = toEnglish
+  document.documentElement.lang = say('zh-Hant', 'en')
+  document.title = say(zhTitle, 'PlateWho · Download for Android')
+  for (const [e, zh] of swaps) e.innerHTML = say(zh, e.dataset.en)
+  for (const img of document.querySelectorAll('.gallery img')) {
+    img.dataset.zh ??= img.alt
+    img.alt = say(img.dataset.zh, img.dataset.alt)
+    // 英文圖直接取自公開存放庫，Cloudflare 上只有中文圖。
+    const name = img.getAttribute('src').match(/(\w+\.webp)$/)[1]
+    img.src = img.parentElement.href = say('step-', 'https://raw.githubusercontent.com/iAmMCC/plate_scanner_releases/main/en-') + name
+  }
+  const button = document.querySelector('#lang')
+  button.textContent = say('English', '中文')
+  button.lang = say('en', 'zh-Hant')
+}
+let saved = null
+try { saved = localStorage.getItem('lang') } catch {}
+const first = navigator.languages?.find(l => /^(zh|en)/i.test(l)) ?? 'en'
+show(saved ? saved === 'en' : !/^zh/i.test(first))
+document.querySelector('#lang').addEventListener('click', () => {
+  if (busy) return // 下載中，按鈕上正在顯示進度
+  show(!english)
+  try { localStorage.setItem('lang', say('zh', 'en')) } catch {}
+})
+
 // 安裝檔切片放在 Cloudflare，下載後合併並核對。不能用時，按鈕保留原本的 GitHub 連結。
 const get = document.querySelector('#get')
-const label = get.textContent
 const ready = fetch('apk.json', {cache: 'no-store'}).then(r => {
   if (!r.ok) throw new Error(r.status)
   return r.json()
@@ -143,6 +176,7 @@ const ready = fetch('apk.json', {cache: 'no-store'}).then(r => {
   return m
 }).catch(() => null)
 let busy = false
+const label = () => say(swaps.find(([e]) => e === get)[1], get.dataset.en)
 
 async function part(m, i) {
   for (let attempt = 1; ; attempt++) {
@@ -162,29 +196,29 @@ get.addEventListener('click', async event => {
   if (busy) return
   busy = true
   try {
-    get.textContent = '準備下載…'
+    get.textContent = say('準備下載…', 'Preparing…')
     const m = await ready
     if (!m) throw new Error('apk.json')
     const parts = []
     for (let i = 0; i < m.parts; i++) {
-      get.textContent = `下載中 ${Math.round(i / m.parts * 100)}%，請不要離開`
+      get.textContent = say('下載中 ', 'Downloading ') + Math.round(i / m.parts * 100) + say('%，請不要離開', '%, please stay on this page')
       parts.push(await part(m, i))
     }
-    get.textContent = '核對檔案…'
+    get.textContent = say('核對檔案…', 'Checking the file…')
     const apk = new Blob(parts, {type: 'application/vnd.android.package-archive'})
     const hash = await crypto.subtle.digest('SHA-256', await apk.arrayBuffer())
     const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('')
     if (hex !== m.sha256) throw new Error('sha256')
     const link = document.createElement('a')
     link.href = URL.createObjectURL(apk)
-    link.download = '牌上有名.apk'
+    link.download = say('牌上有名.apk', 'PlateWho.apk')
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 60000)
-    get.textContent = '✓　已下載，請打開安裝檔'
-    setTimeout(() => { get.textContent = label; busy = false }, 5000)
+    get.textContent = say('✓　已下載，請打開安裝檔', '✓　Downloaded. Open the file to install.')
+    setTimeout(() => { get.textContent = label(); busy = false }, 5000)
   } catch (e) {
     // 切片下載失敗，改用 GitHub 上的完整檔案。
-    get.textContent = label
+    get.textContent = label()
     busy = false
     location.href = get.href
   }

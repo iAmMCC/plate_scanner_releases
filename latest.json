@@ -1,11 +1,12 @@
 {
-  "version": "1.0.0",
-  "build": 20,
-  "notes": "改名為「牌上有名」，版本號從 1.0.0 重新開始",
+  "version": "1.1.2",
+  "build": 23,
+  "notes": "新增英文介面，點主畫面右上角的地球圖示切換；對焦滑桿加上「焦距」字樣",
+  "notes_en": "Now available in English. Tap the globe icon at the top right to change the language. The focus slider has a label.",
   "files": {
     "arm64-v8a": {
-      "size": 60771749,
-      "sha256": "8d38655fd9015bfbc233abbfce266be5ab83a39a0cc18f90ba1c899d4fc141c6"
+      "size": 61100369,
+      "sha256": "e5623b97d1c185150ed529b2a2231a5966ba08633b22c449aa8527d94ff966df"
     }
   }
 }
