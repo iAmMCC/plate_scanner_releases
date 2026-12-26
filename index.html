@@ -58,7 +58,7 @@ dd{margin:0}dd small{display:block;font-size:14px}
 .gallery i{font-style:normal}
 details{border-top:1px solid #4d4a3c;padding:16px 0}
 summary{font-weight:700;cursor:pointer}
-ol{padding-left:1.5em}li{margin:12px 0}b{color:#f8f5ea}
+ol,ul{padding-left:1.5em}.uses{padding-bottom:16px}.uses details:last-child{padding-bottom:0}li{margin:12px 0}b{color:#f8f5ea}
 @media(max-width:670px){
 .demo{grid-template-columns:1fr;gap:18px}.demo canvas{width:min(74%,270px);margin:auto}.demo li button{padding:9px 14px}.demo li b{font-size:17px}.demo li span{font-size:15px}#play{margin-left:14px}
 main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32px 0}header{gap:8px;flex-wrap:wrap}header>small{white-space:nowrap}.brand{font-size:21px}
@@ -122,6 +122,45 @@ main{padding-top:24px}figure{display:none}.hero>div{width:100%}.hero{padding:32p
 <div><dt data-en="Note only">只有備註</dt><dd data-en="Saved, but without a nickname&lt;small&gt;Tap the bubble to add one. Without a note either, only the plate is shown.&lt;/small&gt;">已經記下車牌，但還沒寫暱稱<small>點泡泡補上。備註也沒寫時，只顯示車牌。</small></dd></div>
 <div><dt class="box" data-en="Frame only">只有黃框</dt><dd data-en="Plate found, still reading it&lt;small&gt;Move closer, hold steady, or zoom in with the slider.&lt;/small&gt;">找到車牌，還在讀號碼<small>靠近一點、拿穩，或用下方滑桿放大。</small></dd></div>
 </dl>
+</section>
+
+<section class="block uses">
+<h2 data-en="Where it comes in handy">什麼時候用得到？</h2>
+<p data-en="Everything below works with what the app does today. Names are made up.">以下都是現在就有的功能，例子裡的人名是虛構的。</p>
+<details open><summary data-en="Family and friends">個人與家庭</summary>
+<ul>
+<li data-en="&lt;b&gt;Spot a familiar car.&lt;/b&gt; In a row of lookalikes, scan and see “Mom · white RAV4”. If you only saved the digits, it says “Maybe …”."><b>認出家人朋友的車。</b>停車場一排同款車，掃一下就看到「老婆｜白色 RAV4」。只記得尾號也行，會提示「可能是 ○○」。</li>
+<li data-en="&lt;b&gt;Pick-ups.&lt;/b&gt; Waiting for your ride? Keep scanning with alerts on. When the camera sees the plate, your phone vibrates and plays that car’s own sound."><b>接送會合。</b>在路邊等家人來接，開著掃描和提醒。鏡頭拍到車牌，手機就震動並播放專屬音效，不用一台一台認。</li>
+<li data-en="&lt;b&gt;Find your own car.&lt;/b&gt; Turn on the event log and scan your car after parking, then check the place on a map later. Indoors or underground, there may be no location."><b>找自己的車。</b>打開事件記錄，停好車後掃一下，回來時就能在地圖上看位置。室內和地下停車場收不到定位時，可能沒有位置。</li>
+<li data-en="&lt;b&gt;Look after your parents’ car.&lt;/b&gt; Add a note such as “Service in March, insurance in June” and see it every time you scan the car."><b>關心長輩的車。</b>幫爸媽的車寫備註，例如「3 月保養｜6 月保險」，每次掃到就看得到。</li>
+</ul>
+</details>
+<details><summary data-en="Community and work">社區與工作</summary>
+<ul>
+<li data-en="&lt;b&gt;Building patrols.&lt;/b&gt; List residents’ cars with their unit numbers. Any other car shows only its plate. Works underground with no signal, and there’s a flashlight for dark spots."><b>社區巡查。</b>住戶的車建成名單，暱稱寫戶號。名單外的車只會顯示車牌號碼，一看就知道要留意。地下室沒訊號也能用，太暗可以開手電筒。</li>
+<li data-en="&lt;b&gt;Company cars.&lt;/b&gt; Notes like “Car 3, needs fuel” or “Inspection due 12/31” tell the next driver what to know, with no forms to dig through."><b>公司車隊。</b>備註寫「3 號車｜需加油」「12/31 前驗車」，交班時掃一下就知道車況，不用翻表單。</li>
+<li data-en="&lt;b&gt;School pick-up.&lt;/b&gt; Scan parents’ cars at the gate and see “Ming’s mom”. Always check the person before letting a child go."><b>學校與補習班接送。</b>老師在門口掃家長的車，泡泡顯示「小明媽媽」，幫忙確認是誰來接。放學前仍請核對本人。</li>
+<li data-en="&lt;b&gt;Event parking.&lt;/b&gt; For weddings, fairs and races, notes like “VIP parking” or “Staff” show where each car should go."><b>活動停車引導。</b>婚宴、廟會、路跑時，備註寫「貴賓車位」「工作人員」，掃一下就知道該往哪裡停。</li>
+</ul>
+</details>
+<details><summary data-en="Shops">店家</summary>
+<ul>
+<li data-en="&lt;b&gt;Repair, wash and detailing.&lt;/b&gt; With similar cars lined up outside, scan to see “Ms. Chen · exterior wash only, ready at 17:30”."><b>汽修、洗車、美容。</b>門口停了一排相似的車，掃一下就看到「陳小姐｜只洗外觀，17:30 交車」。</li>
+<li data-en="&lt;b&gt;Regular customers.&lt;/b&gt; Point the phone at the parking entrance and get an alert when a regular arrives, with their preferences in the note."><b>餐廳與診所熟客。</b>手機對著停車場入口掃描，熟客的車一拍到就提醒，備註寫好偏好或注意事項，服務先一步。</li>
+<li data-en="&lt;b&gt;Used cars and rentals.&lt;/b&gt; List your stock with year, price and status in the notes, then scan a car while showing it to a customer."><b>二手車與租賃。</b>庫存車建成名單，備註寫年份、售價和狀態，帶客人看車時掃一下就有資料。</li>
+</ul>
+</details>
+<details><summary data-en="Records and safety">記錄與安全</summary>
+<ul>
+<li data-en="&lt;b&gt;Returning a car.&lt;/b&gt; Scan the car when you return it to confirm it’s the right one and keep the plate photo, time and place. Take separate photos of its condition."><b>代駕與還車確認。</b>還車時掃一下，確認是同一台，也留下車牌照片、時間和位置。車況請另外拍照。</li>
+</ul>
+</details>
+<details><summary data-en="Just for fun">趣味</summary>
+<ul>
+<li data-en="&lt;b&gt;Commute spotting.&lt;/b&gt; Give the cars you often meet on your route a nickname, like “always one light ahead of me”, and recognize them next time. Leave the scanning to a passenger."><b>通勤遇見遊戲。</b>每天同一條路線常遇到的車，取個暱稱，例如「永遠比我早一個紅燈的人」，下次遇到就認得。請由乘客操作。</li>
+<li data-en="&lt;b&gt;Car meets.&lt;/b&gt; Scan plates at a meet to see each owner’s nickname and mod notes. Know the car and the person."><b>車聚與車友會。</b>現場掃車牌，看到車主暱稱和改裝備註，認車也認人。</li>
+</ul>
+</details>
 </section>
 
 <details open><summary data-en="Installing for the first time">第一次安裝</summary>
